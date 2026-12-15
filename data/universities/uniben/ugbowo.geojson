@@ -1,4 +1,2418 @@
 {
   "type": "FeatureCollection",
-  "features": []
+  "features": [
+    {
+      "type": "Feature",
+      "id": "bld_046aa5c8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.623797,
+              6.3972499
+            ],
+            [
+              5.6240459,
+              6.3972328
+            ],
+            [
+              5.6240459,
+              6.3969854
+            ],
+            [
+              5.6238056,
+              6.396994
+            ],
+            [
+              5.623797,
+              6.3972499
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_046aa5c8",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/44466622 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Hall 5 Hostel",
+        "aliases": [
+          "Hall 5"
+        ],
+        "category": "hostel",
+        "description": "Hall 5 student hostel, University of Benin Ugbowo Campus.",
+        "osmRef": "way/44466622"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_0d194dc8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6188016,
+              6.3955725
+            ],
+            [
+              5.6194373,
+              6.3954579
+            ],
+            [
+              5.6193488,
+              6.3949381
+            ],
+            [
+              5.6186917,
+              6.3950234
+            ],
+            [
+              5.618756,
+              6.39529
+            ],
+            [
+              5.6188016,
+              6.3955725
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_0d194dc8",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/1393499503 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Food Court (Buka)",
+        "aliases": [
+          "Buka",
+          "Food Court",
+          "Food Court Buka UNIBEN"
+        ],
+        "category": "food",
+        "description": "Campus food court (Buka), University of Benin Ugbowo Campus.",
+        "osmRef": "way/1393499503"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_24617875",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6166107,
+              6.3996292
+            ],
+            [
+              5.6165108,
+              6.3993671
+            ],
+            [
+              5.6166077,
+              6.3993307
+            ],
+            [
+              5.6167325,
+              6.3996584
+            ],
+            [
+              5.616542,
+              6.3997301
+            ],
+            [
+              5.616517,
+              6.3996644
+            ],
+            [
+              5.6166107,
+              6.3996292
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_24617875",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/84229659 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Physical Science Shopping Complex",
+        "aliases": [
+          "Physical Science Shopping",
+          "Physical Science Shops"
+        ],
+        "category": "shop",
+        "description": "Student food, stationery and everyday services near Physical Sciences.",
+        "osmRef": "way/84229659"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_480136a6",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6189602,
+              6.397244
+            ],
+            [
+              5.6190398,
+              6.3972197
+            ],
+            [
+              5.6190681,
+              6.3973109
+            ],
+            [
+              5.6188623,
+              6.3973739
+            ],
+            [
+              5.6188344,
+              6.3972838
+            ],
+            [
+              5.6188724,
+              6.3972722
+            ],
+            [
+              5.6188467,
+              6.3971894
+            ],
+            [
+              5.6189349,
+              6.3971624
+            ],
+            [
+              5.6189602,
+              6.397244
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_480136a6",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/1118082136 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Hall 1 Hostel",
+        "aliases": [
+          "Hall 1",
+          "Hall 1 (Queen Idia Hostel)",
+          "Hall 1 Queen Idia Hostel",
+          "Queen Idia Hall",
+          "Queen Idia Hostel"
+        ],
+        "category": "hostel",
+        "description": "Hall 1 (Queen Idia Hall), Ugbowo Campus.",
+        "osmRef": "way/1118082136"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_5a647111",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6250033,
+              6.3978192
+            ],
+            [
+              5.6254562,
+              6.3978322
+            ],
+            [
+              5.625448,
+              6.3981171
+            ],
+            [
+              5.624995,
+              6.3981042
+            ],
+            [
+              5.6250033,
+              6.3978192
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_5a647111",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/1118090053 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Hall 7 Hostel",
+        "aliases": [
+          "Hall 7"
+        ],
+        "category": "hostel",
+        "description": "Hall 7 postgraduate hostel, University of Benin Ugbowo Campus.",
+        "osmRef": "way/1118090053"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_607b15ad",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6252089,
+              6.3973297
+            ],
+            [
+              5.6252003,
+              6.3975429
+            ],
+            [
+              5.6253892,
+              6.3975515
+            ],
+            [
+              5.6253977,
+              6.3973297
+            ],
+            [
+              5.6252089,
+              6.3973297
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_607b15ad",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/44526667 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Erastus Akinbola Postgraduate Hostel",
+        "aliases": [
+          "Akinbola Hostel",
+          "Festus Akingbola",
+          "Postgraduate Hostel"
+        ],
+        "category": "hostel",
+        "description": "Postgraduate residence hall on Ugbowo Campus.",
+        "osmRef": "way/44526667"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_6eec4565",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6168837,
+              6.3947721
+            ],
+            [
+              5.6169481,
+              6.394239
+            ],
+            [
+              5.6174952,
+              6.394271
+            ],
+            [
+              5.6174094,
+              6.3948147
+            ],
+            [
+              5.6168837,
+              6.3947721
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_6eec4565",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/44931729 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Clinical Hostel",
+        "aliases": [
+          "Clinical Hall",
+          "Clinical Students Hostel",
+          "Uniben Clinical Hostel"
+        ],
+        "category": "hostel",
+        "description": "Clinical students hostel, University of Benin Ugbowo Campus.",
+        "osmRef": "way/44931729"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_7f8ee26f",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6233678,
+              6.39997
+            ],
+            [
+              5.6234521,
+              6.3999837
+            ],
+            [
+              5.6236076,
+              6.4000654
+            ],
+            [
+              5.6236224,
+              6.4001022
+            ],
+            [
+              5.6236041,
+              6.4001366
+            ],
+            [
+              5.6236406,
+              6.4002275
+            ],
+            [
+              5.6236804,
+              6.400234
+            ],
+            [
+              5.6236604,
+              6.4003553
+            ],
+            [
+              5.6236116,
+              6.4004471
+            ],
+            [
+              5.6234711,
+              6.4003732
+            ],
+            [
+              5.6235204,
+              6.4004958
+            ],
+            [
+              5.6233992,
+              6.4005439
+            ],
+            [
+              5.6232927,
+              6.4005266
+            ],
+            [
+              5.6233035,
+              6.400461
+            ],
+            [
+              5.6232378,
+              6.4004265
+            ],
+            [
+              5.6232057,
+              6.4004869
+            ],
+            [
+              5.623129,
+              6.4004466
+            ],
+            [
+              5.6231565,
+              6.400395
+            ],
+            [
+              5.6232238,
+              6.4003683
+            ],
+            [
+              5.6232294,
+              6.4003341
+            ],
+            [
+              5.6230912,
+              6.4003889
+            ],
+            [
+              5.6230637,
+              6.4003206
+            ],
+            [
+              5.6230747,
+              6.400254
+            ],
+            [
+              5.6231752,
+              6.4002703
+            ],
+            [
+              5.6232467,
+              6.4002419
+            ],
+            [
+              5.6231035,
+              6.4002187
+            ],
+            [
+              5.6231086,
+              6.4001877
+            ],
+            [
+              5.6232014,
+              6.4000133
+            ],
+            [
+              5.6232801,
+              6.4000261
+            ],
+            [
+              5.623337,
+              6.4000035
+            ],
+            [
+              5.6233513,
+              6.3999765
+            ],
+            [
+              5.6233678,
+              6.39997
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_7f8ee26f",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/1118090101 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Old Faculty of Agriculture",
+        "aliases": [
+          "Old Agric",
+          "Old Agriculture"
+        ],
+        "category": "faculty",
+        "description": "Older Faculty of Agriculture building east of the Law area.",
+        "osmRef": "way/1118090101"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_9acaed95",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6175385,
+              6.3951179
+            ],
+            [
+              5.6175932,
+              6.3944265
+            ],
+            [
+              5.6177718,
+              6.3944404
+            ],
+            [
+              5.6177495,
+              6.3947224
+            ],
+            [
+              5.6177761,
+              6.3947245
+            ],
+            [
+              5.6177805,
+              6.3946689
+            ],
+            [
+              5.6180258,
+              6.3946881
+            ],
+            [
+              5.6180212,
+              6.3947463
+            ],
+            [
+              5.6180463,
+              6.3947483
+            ],
+            [
+              5.6180693,
+              6.3944583
+            ],
+            [
+              5.6176869,
+              6.3944285
+            ],
+            [
+              5.6177011,
+              6.3942495
+            ],
+            [
+              5.6181782,
+              6.3942868
+            ],
+            [
+              5.618169,
+              6.3944034
+            ],
+            [
+              5.618201,
+              6.3944059
+            ],
+            [
+              5.6181949,
+              6.3944827
+            ],
+            [
+              5.6182429,
+              6.3944865
+            ],
+            [
+              5.6181886,
+              6.3951726
+            ],
+            [
+              5.6180073,
+              6.3951584
+            ],
+            [
+              5.6180346,
+              6.394814
+            ],
+            [
+              5.6180133,
+              6.3948124
+            ],
+            [
+              5.6180089,
+              6.394868
+            ],
+            [
+              5.6177636,
+              6.3948488
+            ],
+            [
+              5.6177686,
+              6.3947852
+            ],
+            [
+              5.6177378,
+              6.3947828
+            ],
+            [
+              5.6177103,
+              6.3951313
+            ],
+            [
+              5.6175385,
+              6.3951179
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_9acaed95",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/1118082152 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "NDDC Hostel",
+        "aliases": [
+          "NDDC Hall",
+          "NDDC Hostel UNIBEN"
+        ],
+        "category": "hostel",
+        "description": "NDDC student hostel, University of Benin Ugbowo Campus.",
+        "osmRef": "way/1118082152"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_ab3142a4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6230966,
+              6.3952648
+            ],
+            [
+              5.6240352,
+              6.3954306
+            ],
+            [
+              5.6240121,
+              6.3955598
+            ],
+            [
+              5.6239237,
+              6.3955442
+            ],
+            [
+              5.6238974,
+              6.3956914
+            ],
+            [
+              5.6229743,
+              6.3955285
+            ],
+            [
+              5.6229988,
+              6.3953914
+            ],
+            [
+              5.6230769,
+              6.3954052
+            ],
+            [
+              5.623084,
+              6.3953654
+            ],
+            [
+              5.6230788,
+              6.3953645
+            ],
+            [
+              5.6230966,
+              6.3952648
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_ab3142a4",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/1118082385 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Medical Complex",
+        "aliases": [
+          "Medical Complex UNIBEN"
+        ],
+        "category": "medical",
+        "description": "Medical teaching and service complex on Ugbowo Campus.",
+        "osmRef": "way/1118082385"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_ac304cc6",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6146115,
+              6.3985828
+            ],
+            [
+              5.6147237,
+              6.3988886
+            ],
+            [
+              5.6148318,
+              6.3988494
+            ],
+            [
+              5.6147196,
+              6.3985437
+            ],
+            [
+              5.6146115,
+              6.3985828
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_ac304cc6",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/84219452 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Faculty of Life Sciences Dean's Office",
+        "aliases": [
+          "Dean's Office Life Science",
+          "Life Science Dean Office"
+        ],
+        "category": "faculty",
+        "description": "Dean's Office for the Faculty of Life Sciences.",
+        "levels": 2,
+        "osmRef": "way/84219452"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_ad320b84",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6264748,
+              6.3980803
+            ],
+            [
+              5.6264691,
+              6.3983612
+            ],
+            [
+              5.6259075,
+              6.39835
+            ],
+            [
+              5.6259131,
+              6.3980692
+            ],
+            [
+              5.6264748,
+              6.3980803
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_ad320b84",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/1118089976 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Hall 6 Hostel",
+        "aliases": [
+          "Hall 6"
+        ],
+        "category": "hostel",
+        "description": "Hall 6 student hostel, University of Benin Ugbowo Campus.",
+        "osmRef": "way/1118089976"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_bd98e141",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6244976,
+              6.3962539
+            ],
+            [
+              5.624592,
+              6.396578
+            ],
+            [
+              5.6249182,
+              6.3964927
+            ],
+            [
+              5.6248409,
+              6.3961686
+            ],
+            [
+              5.6244976,
+              6.3962539
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_bd98e141",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/44466612 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "School of Dentistry",
+        "aliases": [
+          "Dentistry",
+          "School Of Dentistry"
+        ],
+        "category": "faculty",
+        "description": "School of Dentistry, University of Benin.",
+        "osmRef": "way/44466612"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_bf5742da",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.621277,
+              6.3990844
+            ],
+            [
+              5.6212415,
+              6.3989713
+            ],
+            [
+              5.6212649,
+              6.3989641
+            ],
+            [
+              5.6212489,
+              6.3989131
+            ],
+            [
+              5.6213491,
+              6.398882
+            ],
+            [
+              5.6213221,
+              6.3987959
+            ],
+            [
+              5.6214993,
+              6.398741
+            ],
+            [
+              5.6215168,
+              6.3987969
+            ],
+            [
+              5.6213568,
+              6.3988465
+            ],
+            [
+              5.6213766,
+              6.3989096
+            ],
+            [
+              5.6213643,
+              6.3989134
+            ],
+            [
+              5.6214188,
+              6.399087
+            ],
+            [
+              5.621635,
+              6.3990201
+            ],
+            [
+              5.6216556,
+              6.3990857
+            ],
+            [
+              5.6214369,
+              6.3991534
+            ],
+            [
+              5.621403,
+              6.3990454
+            ],
+            [
+              5.621277,
+              6.3990844
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_bf5742da",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/1118089920 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "June 12 Shopping Complex",
+        "aliases": [
+          "June 12",
+          "June 12 UNIBEN",
+          "June 12 UNIBEN Shopping Mall"
+        ],
+        "category": "shop",
+        "description": "Student shopping complex in the Law/Hall 4 axis.",
+        "osmRef": "way/1118089920"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_ddcae293",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6181896,
+              6.3993013
+            ],
+            [
+              5.6180661,
+              6.3993372
+            ],
+            [
+              5.6181033,
+              6.3994636
+            ],
+            [
+              5.6178513,
+              6.3995369
+            ],
+            [
+              5.6178318,
+              6.3994706
+            ],
+            [
+              5.6177626,
+              6.3994907
+            ],
+            [
+              5.617657,
+              6.3991323
+            ],
+            [
+              5.6176312,
+              6.3991398
+            ],
+            [
+              5.6176023,
+              6.3990416
+            ],
+            [
+              5.6176701,
+              6.3990218
+            ],
+            [
+              5.6176462,
+              6.3989408
+            ],
+            [
+              5.6179007,
+              6.3988668
+            ],
+            [
+              5.6179376,
+              6.398992
+            ],
+            [
+              5.6180858,
+              6.3989489
+            ],
+            [
+              5.6181896,
+              6.3993013
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_ddcae293",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/1118087989 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Faculty of Management Sciences",
+        "aliases": [
+          "Management Science",
+          "Management Sciences"
+        ],
+        "category": "faculty",
+        "description": "Faculty of Management Sciences building.",
+        "osmRef": "way/1118087989"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_de639738",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6249703,
+              6.4040351
+            ],
+            [
+              5.6245346,
+              6.4041046
+            ],
+            [
+              5.6245283,
+              6.4040656
+            ],
+            [
+              5.6244813,
+              6.4040731
+            ],
+            [
+              5.6244525,
+              6.4038948
+            ],
+            [
+              5.6245388,
+              6.403881
+            ],
+            [
+              5.6245197,
+              6.4037631
+            ],
+            [
+              5.624878,
+              6.403706
+            ],
+            [
+              5.624896,
+              6.4038177
+            ],
+            [
+              5.6249813,
+              6.4038041
+            ],
+            [
+              5.6250102,
+              6.4039834
+            ],
+            [
+              5.6249632,
+              6.4039909
+            ],
+            [
+              5.6249703,
+              6.4040351
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_de639738",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/1118088085 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "University of Benin Health Centre",
+        "aliases": [
+          "Health Centre",
+          "Medical Centre",
+          "Uniben Health centre/hospital"
+        ],
+        "category": "medical",
+        "description": "University health centre with student medical services.",
+        "osmRef": "way/1118088085"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_dfb551b3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6244278,
+              6.3979348
+            ],
+            [
+              5.6248167,
+              6.3979339
+            ],
+            [
+              5.6248168,
+              6.3979543
+            ],
+            [
+              5.6248784,
+              6.3979541
+            ],
+            [
+              5.6248787,
+              6.3980484
+            ],
+            [
+              5.6244281,
+              6.3980495
+            ],
+            [
+              5.6244278,
+              6.3979348
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_dfb551b3",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/1118090167 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Intercontinental Hostel",
+        "aliases": [
+          "Intercontinental Bank PG Hall",
+          "Intercontinental Hall"
+        ],
+        "category": "hostel",
+        "description": "Intercontinental postgraduate hostel, Ugbowo Campus.",
+        "osmRef": "way/1118090167"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bld_ee2d3d4a",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.6249969,
+              6.3988525
+            ],
+            [
+              5.6252352,
+              6.3988427
+            ],
+            [
+              5.625235,
+              6.3988364
+            ],
+            [
+              5.6255417,
+              6.3988237
+            ],
+            [
+              5.6255449,
+              6.3989009
+            ],
+            [
+              5.62566,
+              6.3988962
+            ],
+            [
+              5.6256654,
+              6.3990249
+            ],
+            [
+              5.6255541,
+              6.3990295
+            ],
+            [
+              5.625558,
+              6.3991226
+            ],
+            [
+              5.6250011,
+              6.3991455
+            ],
+            [
+              5.6249964,
+              6.3990338
+            ],
+            [
+              5.6252213,
+              6.3990245
+            ],
+            [
+              5.6252187,
+              6.3989606
+            ],
+            [
+              5.6250018,
+              6.3989696
+            ],
+            [
+              5.6249969,
+              6.3988525
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld_ee2d3d4a",
+        "kind": "building",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; footprint from OpenStreetMap way/1118088238 (ODbL)"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Keystone Hostel",
+        "aliases": [
+          "Keystone Hall"
+        ],
+        "category": "hostel",
+        "description": "Keystone student hostel, Ugbowo Campus.",
+        "osmRef": "way/1118088238"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_04bd6e2f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6110024,
+          6.3901023
+        ]
+      },
+      "properties": {
+        "id": "lm_04bd6e2f",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id bcf1abdc-8844-43ef-bf68-b16d7116b784)",
+          "notes": "Overture confidence 0.98"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "University of Benin Teaching Hospital",
+        "category": "medical"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_0678bb34",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6306022,
+          6.3911013
+        ]
+      },
+      "properties": {
+        "id": "lm_0678bb34",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id ae00e9d6-4559-4207-972c-20366fb18776)",
+          "notes": "Overture confidence 0.60"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Federal Staff School",
+        "category": "other"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_0ae19424",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6101856,
+          6.4006509
+        ]
+      },
+      "properties": {
+        "id": "lm_0ae19424",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 07c3c76b-a1ff-479b-9da8-55522de29ec8)",
+          "notes": "Overture confidence 0.67"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "SPESSE Uniben",
+        "category": "department"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_11585656",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6210949,
+          6.3970648
+        ]
+      },
+      "properties": {
+        "id": "lm_11585656",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id b4f0ab9b-9964-4989-bf6d-bd4036cacc7d)",
+          "notes": "Overture confidence 0.53"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Hall 3 Hostel",
+        "aliases": [
+          "Aminu Kano Hostel",
+          "Hall 3",
+          "Mallam Aminu Kano Hall"
+        ],
+        "category": "hostel",
+        "description": "Hall 3 (Mallam Aminu Kano Hall), Ugbowo Campus."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_2dbddbd9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6118952,
+          6.4009103
+        ]
+      },
+      "properties": {
+        "id": "lm_2dbddbd9",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id fb6f4db5-1041-42b4-8ad5-0b5dd00e06b9)",
+          "notes": "Overture confidence 0.97"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "All Saints Chapel",
+        "aliases": [
+          "All Saints Chapel UNIBEN",
+          "All Saints’ Chapel University of Benin"
+        ],
+        "category": "religious",
+        "description": "Christian worship centre on Ugbowo Campus."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_34b21ac4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.613822,
+          6.394029
+        ]
+      },
+      "properties": {
+        "id": "lm_34b21ac4",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 490bb43a-22e9-4630-ba35-0d8c5477e28b)",
+          "notes": "Overture confidence 0.42"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Faculty of Pharmacy",
+        "category": "faculty"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_350fc9b1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6141309,
+          6.4012247
+        ]
+      },
+      "properties": {
+        "id": "lm_350fc9b1",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id ef6b5284-b5f3-4d7b-9525-db87a5b9dacc)",
+          "notes": "Overture confidence 0.46"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Vice Chancellors Office",
+        "category": "admin"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_4042093f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6093742,
+          6.4036344
+        ]
+      },
+      "properties": {
+        "id": "lm_4042093f",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id ceda174c-c49f-4539-ad41-e5be126325ba)",
+          "notes": "Overture confidence 0.56"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "First Bank",
+        "category": "atm_bank"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_43b0c463",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.62265,
+          6.40001
+        ]
+      },
+      "properties": {
+        "id": "lm_43b0c463",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 9bb78024-fbf5-471d-82f7-5f228e8b9672)",
+          "notes": "Overture confidence 0.68"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "University Of Benin Law Clinic",
+        "category": "department"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_43d65ac9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.610522,
+          6.396368
+        ]
+      },
+      "properties": {
+        "id": "lm_43d65ac9",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id cfb44765-9704-477a-9262-81ea1c318185)",
+          "notes": "Overture confidence 0.49"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "UNIBEN Indoor Sports Hall",
+        "aliases": [
+          "Indoor Sport Hall",
+          "Indoor Sports Hall",
+          "UNIBEN Indoor Sport Hall"
+        ],
+        "category": "sports",
+        "description": "Indoor sports facility on Ugbowo Campus."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_44df1979",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6128821,
+          6.3919558
+        ]
+      },
+      "properties": {
+        "id": "lm_44df1979",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 197364eb-e6b7-4f42-ba64-8f39dae52af7)",
+          "notes": "Overture confidence 0.78"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "UBTH shopping complex",
+        "category": "shop"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_451fe73e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6141286,
+          6.3911826
+        ]
+      },
+      "properties": {
+        "id": "lm_451fe73e",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 03229753-5c84-4f40-be22-2bc5779e393d)",
+          "notes": "Overture confidence 0.48"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Pharmacy",
+        "category": "medical"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_4e8148bb",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6054006,
+          6.4008471
+        ]
+      },
+      "properties": {
+        "id": "lm_4e8148bb",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id ac269928-eacc-49a2-9096-388d51e39868)",
+          "notes": "Overture confidence 0.84"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Nomagbon Pharmacy",
+        "category": "medical"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_4f5228e2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6198056,
+          6.4008643
+        ]
+      },
+      "properties": {
+        "id": "lm_4f5228e2",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id f21cf74b-f069-442a-93b4-58d6ac68cb6f)",
+          "notes": "Overture confidence 0.39"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Faculty of Education",
+        "aliases": [
+          "Education",
+          "Education UNIBEN"
+        ],
+        "category": "faculty",
+        "description": "Faculty of Education, University of Benin Ugbowo Campus."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_51775a79",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6169698,
+          6.3963107
+        ]
+      },
+      "properties": {
+        "id": "lm_51775a79",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 0989bd0b-85ef-4045-8e20-92c9106686c5)",
+          "notes": "Overture confidence 0.62"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "John Harris Library",
+        "aliases": [
+          "JHL",
+          "John Harris",
+          "Main Library"
+        ],
+        "category": "library",
+        "description": "Main academic library on Ugbowo Campus."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_54db7ade",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6225121,
+          6.4028729
+        ]
+      },
+      "properties": {
+        "id": "lm_54db7ade",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id d15c0869-0f90-44ca-831a-08c6521a7649)",
+          "notes": "Overture confidence 0.83"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Rccg Victory Chapel Akoka, LP84 HQTs.",
+        "category": "religious"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_55897e3b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6156164,
+          6.4018373
+        ]
+      },
+      "properties": {
+        "id": "lm_55897e3b",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 66a6d230-2716-4575-b3cf-933e189fc082)",
+          "notes": "Overture confidence 0.71"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Faculty of Engineering",
+        "aliases": [
+          "Engineering",
+          "Engr"
+        ],
+        "category": "faculty",
+        "description": "Faculty of Engineering, University of Benin Ugbowo Campus."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_59b26b19",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6137594,
+          6.3883823
+        ]
+      },
+      "properties": {
+        "id": "lm_59b26b19",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 2c56c5c3-3a32-4a91-a680-f9b3394f9610)",
+          "notes": "Overture confidence 0.62"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "UBTH General Practice Clinic",
+        "category": "medical"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_5f48ad3a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.602046,
+          6.397021
+        ]
+      },
+      "properties": {
+        "id": "lm_5f48ad3a",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id f02cb307-d7b3-42a7-b385-bb865e24402f)",
+          "notes": "Overture confidence 0.63"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "College of Medicine Uniben",
+        "category": "faculty"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_62e3cff7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.610554,
+          6.3980541
+        ]
+      },
+      "properties": {
+        "id": "lm_62e3cff7",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id a60d09f8-618f-4c55-9597-2e40658e7de2)",
+          "notes": "Overture confidence 0.30"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Divvys Design",
+        "aliases": [
+          "Divvys Design"
+        ],
+        "category": "other"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_6686c790",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6100755,
+          6.4007868
+        ]
+      },
+      "properties": {
+        "id": "lm_6686c790",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 68880ca8-5fc5-4227-a5b8-478ef653507c)",
+          "notes": "Overture confidence 0.62"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Wema Bank",
+        "category": "atm_bank"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_698db8df",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6169955,
+          6.3946472
+        ]
+      },
+      "properties": {
+        "id": "lm_698db8df",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id e74e5820-168e-45b3-a7a7-d9a0a0015298)",
+          "notes": "Overture confidence 0.74"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "University of Benin School of Medicine, Benin City",
+        "category": "faculty"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_721653ba",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6129857,
+          6.3919782
+        ]
+      },
+      "properties": {
+        "id": "lm_721653ba",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 86f9e769-ce0a-4151-96bc-6b13302d2277)",
+          "notes": "Overture confidence 0.51"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Accident and Emergency (A/E) complex UBTH Ugbowo Benin City",
+        "category": "medical"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_72495bfd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6113983,
+          6.4025357
+        ]
+      },
+      "properties": {
+        "id": "lm_72495bfd",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 6f7d5cb3-e94c-4231-8af8-75b20015a7f6)",
+          "notes": "Overture confidence 0.67"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "UNIBEN Central Mosque",
+        "aliases": [
+          "Central Mosque UNIBEN",
+          "Uniben Central Mosque"
+        ],
+        "category": "religious",
+        "description": "Separate from the Hostel Mosque near the halls."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_72558d1e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6136153,
+          6.4000396
+        ]
+      },
+      "properties": {
+        "id": "lm_72558d1e",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 824bf40f-d8e0-4cd8-9b85-fcb9aef057ff)",
+          "notes": "Overture confidence 0.86"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "CFi Uniben/UBTH",
+        "category": "religious"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_83cb47cf",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6129754,
+          6.3919366
+        ]
+      },
+      "properties": {
+        "id": "lm_83cb47cf",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 231a330a-a2a0-4416-a0a3-c935b63d11a0)",
+          "notes": "Overture confidence 0.53"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Radiology Department UBTH ugbowo Benin City",
+        "category": "medical"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_83f4560e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.610187,
+          6.3994629
+        ]
+      },
+      "properties": {
+        "id": "lm_83f4560e",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id f4711cd9-7431-4e32-bd53-eef49af1a7ac)",
+          "notes": "Overture confidence 0.83"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Marlin Dental Clinic",
+        "category": "medical"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_89ace974",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6220694,
+          6.4034804
+        ]
+      },
+      "properties": {
+        "id": "lm_89ace974",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 9524d7f1-5151-4184-9a6c-c095ec6d026c)",
+          "notes": "Overture confidence 0.53"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Faculty of Social Sciences",
+        "category": "faculty"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_8bd917d5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6136997,
+          6.3999524
+        ]
+      },
+      "properties": {
+        "id": "lm_8bd917d5",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id d3ca1fd0-4772-4723-9aa0-690e416986d5)",
+          "notes": "Overture confidence 0.53"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Akin Deko Auditorium",
+        "category": "lecture_hall"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_8c4c8548",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6157747,
+          6.3930901
+        ]
+      },
+      "properties": {
+        "id": "lm_8c4c8548",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 1daa757b-3027-4e94-bbc5-bc7176fb5119)",
+          "notes": "Overture confidence 0.50"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Nurses' Hostel Complex UBTH",
+        "aliases": [
+          "Nurses Hostel",
+          "Nurses' Hostel Complex University of Benin Teaching Hospital",
+          "Nurses' Hostel Complex, University of Benin Teaching Hospital",
+          "Nurses’ Hostel Complex UBTH"
+        ],
+        "category": "hostel",
+        "description": "Nearby hospital teaching/service location."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_8d094428",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6088701,
+          6.3999221
+        ]
+      },
+      "properties": {
+        "id": "lm_8d094428",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id a2d15648-72fd-49ee-b2e1-0e7c8b81174a)",
+          "notes": "Overture confidence 0.65"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Main Gate",
+        "aliases": [
+          "Main Entrance",
+          "UNIBEN Main Gate"
+        ],
+        "category": "gate",
+        "description": "Primary Ugbowo campus entrance and student pickup landmark."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_943f15a3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6105564,
+          6.3985756
+        ]
+      },
+      "properties": {
+        "id": "lm_943f15a3",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 72fff141-b317-4509-b6e2-68dda2411ba3)",
+          "notes": "Overture confidence 0.64"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "UNIBEN Swimming Pool",
+        "aliases": [
+          "Swimming Pool",
+          "Uniben Swimming Pool"
+        ],
+        "category": "sports"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_95566420",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6111545,
+          6.3990627
+        ]
+      },
+      "properties": {
+        "id": "lm_95566420",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 6734e9cf-78d2-4053-be4d-7499f79cdd59)",
+          "notes": "Overture confidence 0.52"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "UNIBEN Sports Complex",
+        "aliases": [
+          "School Sports Complex",
+          "Sports Complex",
+          "Stadium"
+        ],
+        "category": "sports",
+        "description": "University sports complex at the school football field."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_9e8499ab",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6279119,
+          6.4050789
+        ]
+      },
+      "properties": {
+        "id": "lm_9e8499ab",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id ef5731d4-b03c-489e-b732-feef65a6f92c)",
+          "notes": "Overture confidence 0.49"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Uniben Guest House",
+        "category": "other"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_a1b8561d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.611939,
+          6.403083
+        ]
+      },
+      "properties": {
+        "id": "lm_a1b8561d",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 85c1ffd8-3e93-46e1-9c94-7e27f74a4ab0)",
+          "notes": "Overture confidence 0.58"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Hall 2",
+        "category": "hostel"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_a9fefb95",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.613802,
+          6.394529
+        ]
+      },
+      "properties": {
+        "id": "lm_a9fefb95",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id c2ed4a40-3745-4188-906f-85fe25b98926)",
+          "notes": "Overture confidence 0.54"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Biochemistry New Building",
+        "category": "department"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_af3de10c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.61961,
+          6.40387
+        ]
+      },
+      "properties": {
+        "id": "lm_af3de10c",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "KampusOne team on-campus report (2026-10-13); approximate point, entrance not surveyed"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "GST building",
+        "aliases": [
+          "GST",
+          "GST Building",
+          "General Studies",
+          "General Studies building"
+        ],
+        "category": "department",
+        "description": "General Studies building in the research and Education-field area, west of Uniben Road. Location identified from the supplied campus reference; confirm the final entrance on campus."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_b65bd398",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.61207,
+          6.398387
+        ]
+      },
+      "properties": {
+        "id": "lm_b65bd398",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "KampusOne team on-campus report (2026-10-13); approximate point, entrance not surveyed"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "School Field (Football Field)",
+        "aliases": [
+          "Football Field",
+          "Main Bowl",
+          "Main Stadium Bowl",
+          "School Field",
+          "UNIBEN Football Field",
+          "UNIBEN Main Bowl"
+        ],
+        "category": "sports",
+        "description": "School football field within the UNIBEN sports complex."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_baa59a45",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6107482,
+          6.3965275
+        ]
+      },
+      "properties": {
+        "id": "lm_baa59a45",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id fe32ed02-3f72-4981-92cc-2d6d65921ca9)",
+          "notes": "Overture confidence 0.41"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Uniben Shotokan Karate Dojo",
+        "category": "sports"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_bec41e52",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.61408,
+          6.398015
+        ]
+      },
+      "properties": {
+        "id": "lm_bec41e52",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "KampusOne team on-campus report (2026-10-13); approximate point, entrance not surveyed"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Exams and Records",
+        "aliases": [
+          "Examinations and Records",
+          "Exams & Records",
+          "Records Office"
+        ],
+        "category": "admin",
+        "description": "Examinations and records office area in the owner-marked building cluster."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_bfd484a7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6212198,
+          6.4038755
+        ]
+      },
+      "properties": {
+        "id": "lm_bfd484a7",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id bb430539-d552-4920-a402-b0c408a04d74)",
+          "notes": "Overture confidence 0.43"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Faculty of Arts",
+        "aliases": [
+          "Arts",
+          "Faculty Arts"
+        ],
+        "category": "faculty",
+        "description": "Faculty of Arts, University of Benin Ugbowo Campus."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_c06d8891",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6125956,
+          6.3927741
+        ]
+      },
+      "properties": {
+        "id": "lm_c06d8891",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id f09f6a1d-9eb4-4ab5-b7f6-34b3d21c83bc)",
+          "notes": "Overture confidence 0.49"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Dental Complex UBTH Ugbowo Benin City",
+        "category": "medical"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_c534f77d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6119271,
+          6.4016746
+        ]
+      },
+      "properties": {
+        "id": "lm_c534f77d",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Name from the KampusOne app directory; position from Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 995bec26-d433-4b89-8a91-b723993577f1)",
+          "notes": "Overture confidence 0.91"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "St. Albert Catholic Church",
+        "aliases": [
+          "Saint Albert Catholic Church",
+          "St Albert",
+          "St Albert Catholic Church",
+          "St. Albert Catholic Church UNIBEN"
+        ],
+        "category": "religious",
+        "description": "Catholic worship centre on Ugbowo Campus."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_cd4f6011",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.612981,
+          6.392092
+        ]
+      },
+      "properties": {
+        "id": "lm_cd4f6011",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id f986b31f-efed-4c11-8b90-b7cde2b64736)",
+          "notes": "Overture confidence 0.49"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Institute of Health UBTH Ugbowo Benin city",
+        "category": "medical"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lm_e2af86b7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.62689,
+          6.405239
+        ]
+      },
+      "properties": {
+        "id": "lm_e2af86b7",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id 1de8d677-520a-4707-a6ae-95d09f5e8791)",
+          "notes": "Overture confidence 0.51"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "Fidelity Bank",
+        "category": "atm_bank"
+      }
+    }
+  ]
 }

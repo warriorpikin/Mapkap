@@ -286,6 +286,7 @@ export function MapScreen({ universityId }: { universityId: string }) {
     const cam = loaded.campus.camera;
     if (cam?.center) controller.map.flyTo({ center: cam.center, zoom: cam.zoom ?? 16, bearing: cam.bearing ?? 0, duration: first ? 0 : 900 });
     else if (boundary) controller.fitBBox(geometryBBox(boundary), { padding: 40, duration: first ? 400 : 900, maxZoom: 17 });
+    else if (loaded.extent) controller.fitBBox(loaded.extent, { padding: 60, duration: first ? 400 : 900, maxZoom: 17 });
     else if (loaded.center) controller.flyTo(loaded.center, cam?.zoom ?? 15);
   }, [controller, loaded, boundary, placeParam]);
 

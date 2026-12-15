@@ -1,5 +1,5 @@
 import { joinUrl } from '../config/registry';
-import { bboxCenter, bufferBBox, geometryBBox } from '../geo';
+import { bboxCenter, bufferBBox, emptyBBox, extendBBox, geometryBBox, geometryPositions, isValidBBox } from '../geo';
 import { CampusRouter } from '../routing/router';
 import { SearchIndex } from '../search/search';
 import type { BBox, CampusConfig, CampusDataset, MultiPolygonGeometry, PolygonGeometry, Position, UniversityConfig } from '../types';
@@ -59,6 +59,8 @@ export interface LoadedCampus {
   dataBBox: BBox | null;
   /** Best known centre of the campus. */
   center: Position | null;
+  /** Area to frame on first load: the boundary, else the curated features. */
+  extent: BBox | null;
   /** True when the only location we have is the registry anchor. */
   locationIsApproximate: boolean;
 }
@@ -179,9 +181,15 @@ export async function loadCampus(university: UniversityConfig, campus: CampusCon
   const boundary = curatedBoundary ?? osmBoundary?.geometry ?? null;
   const boundarySource: BoundarySource = curatedBoundary ? 'kampusone' : osmBoundary ? 'osm' : 'none';
   const dataBBox = osm?.bbox ?? (boundary ? bufferBBox(geometryBBox(boundary), DATA_BUFFER_M) : null);
+  let extent: BBox | null = boundary ? geometryBBox(boundary) : null;
+  if (!extent && curated.features.length) {
+    const b = emptyBBox();
+    for (const f of curated.features) for (const p of geometryPositions(f.geometry)) extendBBox(b, p);
+    if (isValidBBox(b)) extent = b;
+  }
   let center: Position | null = null;
   if (campus.camera?.center) center = campus.camera.center;
-  else if (boundary) center = bboxCenter(geometryBBox(boundary));
+  else if (extent) center = bboxCenter(extent);
   else if (campus.anchor) center = [campus.anchor.lng, campus.anchor.lat];
 
   opts.onProgress?.('done');
@@ -198,7 +206,8 @@ export async function loadCampus(university: UniversityConfig, campus: CampusCon
     osmError,
     dataBBox,
     center,
-    locationIsApproximate: !campus.camera?.center && boundarySource === 'none',
+    extent,
+    locationIsApproximate: !campus.camera?.center && !extent,
   };
 }
 

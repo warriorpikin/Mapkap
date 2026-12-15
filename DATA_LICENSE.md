@@ -20,6 +20,8 @@ Anyone using this data (including the KampusOne apps) must show:
 
 Base map tiles: OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors.
 
-If Overture Maps data is imported, also credit: "Overture Maps Foundation" (buildings theme: ODbL).
+Some UNIBEN landmarks come from the **Overture Maps Foundation places theme** (release 2026-09-23.1). Each one names its provider and licence in `verification.source`. Places from Meta and Microsoft are licensed under CDLA-Permissive-2.0 (https://cdla.dev/permissive-2-0/), and places from AllThePlaces under CC0-1.0. Credit: "© Overture Maps Foundation". Overture buildings, if imported, are ODbL.
+
+Place *names* marked "from the KampusOne app directory" were contributed by the KampusOne team. No position in this dataset is copied from Google Maps.
 
 This file is a summary, not legal advice. The full licence texts linked above govern.

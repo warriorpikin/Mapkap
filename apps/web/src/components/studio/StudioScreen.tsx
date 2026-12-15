@@ -378,6 +378,7 @@ export function StudioScreen({ universityId }: { universityId: string }) {
     const cam = doc?.camera ?? loaded.campus.camera;
     if (cam?.center) controller.map.jumpTo({ center: cam.center, zoom: cam.zoom ?? 16, bearing: cam.bearing ?? 0 });
     else if (boundary) controller.fitBBox(geometryBBox(boundary), { padding: 30, duration: 0, maxZoom: 17 });
+    else if (loaded.extent) controller.fitBBox(loaded.extent, { padding: 40, duration: 0, maxZoom: 17 });
     else if (loaded.center) controller.flyTo(loaded.center, 15);
   }, [controller, loaded, campusKey, boundary, doc, selectParam]);
 

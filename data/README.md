@@ -6,6 +6,7 @@ Everything here is fetched by the app **at runtime**, so updating it needs no co
 | --- | --- |
 | `universities.json` | The registry: universities, campuses, search anchors, OpenStreetMap matching, default camera, dataset paths. Validated by `npm run validate:data`. |
 | `universities/<uni>/<campus>.geojson` | Curated KampusOne dataset for a campus. Exported from the Studio. |
+| `universities/uniben/ugbowo-to-map.md` | Field checklist: KampusOne directory places still to capture with GPS on campus. |
 | `universities/<uni>/<campus>.osm.json` | Optional OpenStreetMap snapshot made by `npm run snapshot:osm`. |
 | `styles/default.json` | The default style config, for reference. A university can use its own via `"style": "styles/<uni>.json"`. |
 | `photos/` | Landmark photos referenced from datasets (`photos/<uni>/<file>.jpg`). |

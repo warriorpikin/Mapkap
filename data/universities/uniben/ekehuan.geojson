@@ -1,4 +1,28 @@
 {
   "type": "FeatureCollection",
-  "features": []
+  "features": [
+    {
+      "type": "Feature",
+      "id": "lm_ba1071a9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.6013778,
+          6.3355633
+        ]
+      },
+      "properties": {
+        "id": "lm_ba1071a9",
+        "kind": "landmark",
+        "verification": {
+          "status": "unverified",
+          "source": "Overture Maps places release 2026-09-23.1 (provider: Meta, licence: CDLA-Permissive-2.0, id ce2f445a-e131-496b-9d6e-2d33b4ef26a9)",
+          "notes": "Overture confidence 0.71"
+        },
+        "updatedAt": "2026-12-15T00:00:00.000Z",
+        "name": "University of Benin Ekehuan Campus",
+        "category": "other"
+      }
+    }
+  ]
 }
