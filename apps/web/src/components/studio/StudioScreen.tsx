@@ -18,6 +18,7 @@ import {
   landmarksToGeoJSON,
   maskToGeoJSON,
   mergeDatasets,
+  needsRecapture,
   newFeature,
   osmFootprintsToGeoJSON,
   pathFromTrace,
@@ -485,6 +486,29 @@ export function StudioScreen({ universityId }: { universityId: string }) {
     if (!doc || selection?.kind !== 'curated') return;
     apply({ ...doc, dataset: updateFeature(doc.dataset, selection.id, { properties: patch }) }, 'push', key);
   };
+  const moveSelectedToGps = async () => {
+    if (selection?.kind !== 'curated') return;
+    const id = selection.id;
+    try {
+      setToast('Getting your location…');
+      const fix = await webLocation.current();
+      const h = historyRef.current;
+      const f = h ? findFeature(h.value.dataset, id) : undefined;
+      if (!h || !f) return;
+      const acc = Math.round(fix.accuracy);
+      apply({
+        ...h.value,
+        dataset: updateFeature(h.value.dataset, id, {
+          geometry: { type: 'Point', coordinates: fix.coordinate },
+          properties: { verification: { ...f.properties.verification, status: 'unverified', source: `GPS on site (±${acc} m)` } },
+        }),
+      });
+      controller?.flyTo(fix.coordinate, 19);
+      setToast(acc > 25 ? `Moved, but GPS accuracy is only ±${acc} m. Try again in the open for a better fix.` : `Moved to your position (±${acc} m).`);
+    } catch (err) {
+      setToast((err as { message?: string }).message ?? 'Location unavailable');
+    }
+  };
   const deleteSelected = useCallback(() => {
     const h = historyRef.current;
     if (!h || selection?.kind !== 'curated') return;
@@ -512,6 +536,8 @@ export function StudioScreen({ universityId }: { universityId: string }) {
 
   const exportCampus = () => {
     if (!doc || !campus || !university) return;
+    const pending = doc.dataset.features.filter((f) => needsRecapture(f.properties)).length;
+    if (pending && !window.confirm(`${pending} place(s) still use positions from Google Maps screenshots, and the repository check will reject them. Export anyway as a backup?`)) return;
     downloadText(`${campus.id}.geojson`, exportDataset(doc.dataset), 'application/geo+json');
   };
   const exportStyle = () => {
@@ -748,6 +774,7 @@ export function StudioScreen({ universityId }: { universityId: string }) {
                 onChange={updateSelected}
                 onDelete={deleteSelected}
                 onZoom={() => controller?.fitBBox(geometryBBox(selectedFeature.geometry), { maxZoom: 19 })}
+                onGps={moveSelectedToGps}
               />
             ) : selection?.kind === 'osm' ? (
               <OsmFeatureView item={selection.item} onAdopt={() => adopt(selection.item)} />

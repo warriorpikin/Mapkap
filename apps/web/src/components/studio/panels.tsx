@@ -4,6 +4,7 @@ import {
   CATEGORIES,
   DEFAULT_STYLE_CONFIG,
   ICONS,
+  needsRecapture,
   ICON_KEYS,
   type Basemap,
   type CameraConfig,
@@ -413,6 +414,7 @@ export function DataPanel({
 }) {
   const count = (kind: string) => dataset.features.filter((f) => f.properties.kind === kind).length;
   const verified = dataset.features.filter((f) => f.properties.verification.status === 'verified').length;
+  const pending = dataset.features.filter((f) => needsRecapture(f.properties)).length;
   return (
     <div>
       <section>
@@ -434,6 +436,12 @@ export function DataPanel({
         <p className="small muted">
           {verified} of {dataset.features.length} features verified · boundary: {count('boundary') ? 'drawn in KampusOne' : loaded?.boundarySource === 'osm' ? 'from OpenStreetMap' : 'not drawn yet'}
         </p>
+        {pending > 0 && (
+          <div className="notice notice-warn" style={{ marginBottom: 8 }}>
+            <Icon name="alert" size={16} />
+            <span>{pending} place(s) still use positions from Google Maps screenshots. Re-capture each with “Move to my GPS position” before publishing.</span>
+          </div>
+        )}
         <div className={`notice${saveError ? ' notice-danger' : ''}`}>
           <Icon name={saveError ? 'alert' : 'info'} size={16} />
           <span>{saveError ?? (savedAt ? `Draft saved in this browser at ${new Date(savedAt).toLocaleTimeString()}. Nothing is published until you export and commit.` : 'No local changes.')}</span>

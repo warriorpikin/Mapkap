@@ -5,6 +5,7 @@ import {
   describeOsmTags,
   ICONS,
   ICON_KEYS,
+  needsRecapture,
   type CampusFeature,
   type CampusFeatureProperties,
   type LandmarkCategory,
@@ -27,6 +28,8 @@ interface Props {
   onChange: (patch: Patch, coalesceKey?: string) => void;
   onDelete: () => void;
   onZoom: () => void;
+  /** Move a point feature to the device's GPS position. */
+  onGps?: () => void;
 }
 
 const KIND_LABEL = { landmark: 'Landmark', building: 'Building', path: 'Path', boundary: 'Campus boundary' } as const;
@@ -43,7 +46,7 @@ function num(v: string): number | undefined {
   return Number.isFinite(n) ? n : undefined;
 }
 
-export function FeatureEditor({ feature: f, config, onChange, onDelete, onZoom }: Props) {
+export function FeatureEditor({ feature: f, config, onChange, onDelete, onZoom, onGps }: Props) {
   const p = f.properties;
   const id = p.id;
   const key = (field: string) => `${id}:${field}`;
@@ -72,6 +75,18 @@ export function FeatureEditor({ feature: f, config, onChange, onDelete, onZoom }
           </button>
         </div>
       </div>
+
+      {needsRecapture(p) && (
+        <div className="notice notice-warn" style={{ marginBottom: 12 }}>
+          <Icon name="alert" size={16} />
+          <span>This position was reconstructed from Google Maps screenshots and can’t be published. Stand at the place and tap “Move to my GPS position”.</span>
+        </div>
+      )}
+      {onGps && f.geometry.type === 'Point' && (
+        <button className="btn btn-block" style={{ marginBottom: 14 }} onClick={onGps}>
+          <Icon name="gps" size={17} /> Move to my GPS position
+        </button>
+      )}
 
       <label className="field">
         <span>Name</span>

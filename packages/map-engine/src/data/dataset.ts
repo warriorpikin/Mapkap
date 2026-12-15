@@ -233,3 +233,8 @@ export function buildingHeight(p: Pick<CampusFeatureProperties, 'height' | 'leve
   if (typeof p.levels === 'number') return p.levels * metresPerLevel;
   return defaultHeight;
 }
+
+/** True for features whose position still comes from Google Maps screenshots and must be re-captured before publishing. */
+export function needsRecapture(p: Pick<CampusFeatureProperties, 'verification'>): boolean {
+  return /google maps screenshot/i.test(p.verification?.source ?? '');
+}

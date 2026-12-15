@@ -41,6 +41,11 @@ for (const u of registry.universities ?? []) {
         failed = true;
       }
       for (const w of res.warnings) console.warn(`! ${c.dataset}: ${w}`);
+      const screenshot = res.dataset.features.filter((f) => /google maps screenshot/i.test(f.properties.verification.source ?? ''));
+      if (screenshot.length) {
+        console.error(`✗ ${c.dataset}: ${screenshot.length} feature(s) still use positions reconstructed from Google Maps screenshots. Re-capture them with GPS in the Studio first: ${screenshot.slice(0, 5).map((f) => f.properties.name).join(', ')}${screenshot.length > 5 ? '…' : ''}`);
+        failed = true;
+      }
       const verified = res.dataset.features.filter((f) => f.properties.verification.status === 'verified');
       const noSource = verified.filter((f) => !f.properties.verification.source);
       if (noSource.length) {
