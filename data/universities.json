@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "universities": [
+    {
+      "id": "uniben",
+      "name": "University of Benin",
+      "shortName": "UNIBEN",
+      "city": "Benin City",
+      "state": "Edo",
+      "ownership": "federal",
+      "website": "https://uniben.edu",
+      "status": "Primary development campus",
+      "defaultCampus": "ugbowo",
+      "campuses": [
+        {
+          "id": "ugbowo",
+          "name": "Ugbowo Campus",
+          "isMain": true,
+          "anchor": {
+            "lat": 6.39059,
+            "lng": 5.61217,
+            "precision": "approximate",
+            "source": "Wikipedia: University of Benin Teaching Hospital, Ugbowo (6°23′26″N 5°36′44″E)",
+            "note": "Search anchor only. This is the teaching hospital next to the campus, not a campus position. The campus outline is looked up in OpenStreetMap around this point."
+          },
+          "osm": { "match": "University of Benin|UNIBEN", "searchRadiusM": 2500 },
+          "camera": { "zoom": 15.4, "pitch": 0, "bearing": 0 },
+          "dataset": "universities/uniben/ugbowo.geojson",
+          "notes": "Primary development campus."
+        },
+        {
+          "id": "ekehuan",
+          "name": "Ekehuan Campus",
+          "anchor": {
+            "lat": 6.3337,
+            "lng": 5.60015,
+            "precision": "approximate",
+            "source": "Wikipedia infobox coordinate for the University of Benin (6°20.022′N 5°36.009′E)",
+            "note": "Search anchor only, not verified as the Ekehuan campus position. Ekehuan Road campus is the university's original site."
+          },
+          "osm": { "match": "University of Benin|UNIBEN|Ekehuan|Ekenwan", "searchRadiusM": 2000 },
+          "camera": { "zoom": 16, "pitch": 0, "bearing": 0 },
+          "dataset": "universities/uniben/ekehuan.geojson"
+        }
+      ]
+    },
+    {
+      "id": "unidel",
+      "name": "University of Delta",
+      "shortName": "UNIDEL",
+      "city": "Agbor",
+      "state": "Delta",
+      "ownership": "state",
+      "website": "https://unidel.edu.ng",
+      "status": "Planned",
+      "defaultCampus": "agbor",
+      "campuses": [
+        {
+          "id": "agbor",
+          "name": "Agbor Campus (Alihame)",
+          "isMain": true,
+          "anchor": {
+            "lat": 6.252758,
+            "lng": 6.199664,
+            "precision": "town",
+            "source": "Wikipedia: Agbor town coordinate (6°15′9.93″N 6°11′58.79″E)",
+            "note": "Town-level anchor only. The campus is located by searching OpenStreetMap near Agbor."
+          },
+          "osm": { "match": "University of Delta|UNIDEL|College of Education", "searchRadiusM": 6000 },
+          "camera": { "zoom": 15, "pitch": 0, "bearing": 0 },
+          "dataset": "universities/unidel/agbor.geojson",
+          "notes": "Wikipedia lists three campuses: Agbor (Alihame), Owa-Oyibu and Owa-Alero. Add the other two here once their locations have a citable source."
+        }
+      ]
+    },
+    {
+      "id": "wellspring",
+      "name": "Wellspring University",
+      "shortName": "WU",
+      "city": "Benin City",
+      "state": "Edo",
+      "ownership": "private",
+      "website": "https://wellspringuniversity.edu.ng",
+      "status": "Planned",
+      "defaultCampus": "main",
+      "campuses": [
+        {
+          "id": "main",
+          "name": "Main Campus (Irhirhi Road)",
+          "isMain": true,
+          "anchor": {
+            "lat": 6.281,
+            "lng": 5.5855,
+            "precision": "approximate",
+            "source": "Wikipedia: Wellspring University (6°16′52″N 5°35′08″E), Irhirhi Road, off Airport Road",
+            "note": "Search anchor only."
+          },
+          "osm": { "match": "Wellspring", "searchRadiusM": 2000 },
+          "camera": { "zoom": 16, "pitch": 0, "bearing": 0 },
+          "dataset": "universities/wellspring/main.geojson"
+        }
+      ]
+    }
+  ]
+}

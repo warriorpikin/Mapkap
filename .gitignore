@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env
+.env*.local
+.vercel
+.DS_Store
+coverage/
+
+# Generated from /data by scripts/sync-data.mjs
+apps/web/public/data/

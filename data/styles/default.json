@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "name": "KampusOne default",
+  "themes": {
+    "light": {
+      "background": "#f3f2ee",
+      "water": "#a8c8e3",
+      "park": "#d6e6cd",
+      "campusLanduse": "#eeebf3",
+      "building": "#e0ddd6",
+      "buildingOutline": "#cdc9c0",
+      "building3d": "#e4e1da",
+      "campusBuilding": "#d4cde8",
+      "campusBuilding3d": "#dcd5ef",
+      "roadMajor": "#ffffff",
+      "roadMinor": "#ffffff",
+      "roadCasing": "#d2cfc7",
+      "footway": "#9d998f",
+      "shortcut": "#d06a12",
+      "label": "#34332f",
+      "labelHalo": "#ffffff",
+      "poiLabel": "#6d6b65",
+      "boundary": "#5b3fa8",
+      "outsideMask": "#ffffff",
+      "outsideMaskOpacity": 0.4,
+      "route": "#1a73e8",
+      "routeCasing": "#0f4fae",
+      "userLocation": "#1a73e8",
+      "selection": "#1a73e8"
+    },
+    "dark": {
+      "background": "#15171b",
+      "water": "#1d3145",
+      "park": "#1c2820",
+      "campusLanduse": "#1f1d27",
+      "building": "#292c32",
+      "buildingOutline": "#353941",
+      "building3d": "#2f333a",
+      "campusBuilding": "#3a3450",
+      "campusBuilding3d": "#443d5e",
+      "roadMajor": "#3a3e46",
+      "roadMinor": "#2f3238",
+      "roadCasing": "#1b1d21",
+      "footway": "#666a73",
+      "shortcut": "#e8913f",
+      "label": "#e6e4df",
+      "labelHalo": "#15171b",
+      "poiLabel": "#a19f99",
+      "boundary": "#a690f2",
+      "outsideMask": "#000000",
+      "outsideMaskOpacity": 0.35,
+      "route": "#5c9dff",
+      "routeCasing": "#1b4f9f",
+      "userLocation": "#5c9dff",
+      "selection": "#8ab4ff"
+    }
+  },
+  "buildings": {
+    "defaultHeight": 9,
+    "extrusionOpacity": 0.92
+  },
+  "labels": {
+    "landmarkSize": 12,
+    "roadSize": 11,
+    "placeSize": 13,
+    "landmarkMinZoom": 14
+  },
+  "markers": {
+    "size": 26,
+    "categories": {}
+  },
+  "layers": {
+    "basePois": true,
+    "baseFootpaths": true,
+    "baseBuildings": true,
+    "roadLabels": true,
+    "placeLabels": true,
+    "boundary": true,
+    "outsideMask": true,
+    "campusBuildings": true,
+    "campusPaths": true,
+    "landmarks": true,
+    "osmLandmarks": true,
+    "routingNetwork": false
+  },
+  "camera": {
+    "minZoom": 12,
+    "maxZoom": 20,
+    "maxPitch": 75,
+    "pitch3d": 55
+  }
+}

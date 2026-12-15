@@ -1,0 +1,28 @@
+{
+  "name": "kampusone-maps",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open source mapping platform for Nigerian universities — the research and development environment for KampusOne campus navigation.",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @kampusone/web",
+    "build": "npm run build -w @kampusone/web",
+    "start": "npm run start -w @kampusone/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test -w @kampusone/map-engine",
+    "sync-data": "node scripts/sync-data.mjs",
+    "snapshot:osm": "tsx scripts/snapshot-osm.ts",
+    "validate:data": "tsx scripts/validate-data.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}
