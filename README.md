@@ -52,7 +52,7 @@ npm run build       # production build of the web app
 - Full-screen MapLibre map with OpenFreeMap vector tiles (OpenStreetMap data).
 - 2D and 3D: extruded buildings, tilt, rotation, compass and zoom controls.
 - Campus outline with the surroundings dimmed. Light and dark themes (or follow the system). Fullscreen.
-- Satellite view when you configure a licensed imagery provider (see [Configuration](#configuration)).
+- Satellite view when you configure a licensed imagery provider, and a **Realistic 3D** view with Google Photorealistic 3D Tiles when you add a Google Maps key (see [Configuration](#configuration)).
 - Real-time location with accuracy ring and compass heading.
 - Search with typo tolerance and campus abbreviations ("fac of eng", "LT", "lib"), plus category chips (faculties, hostels, food, ATMs, gates, shuttle parks…).
 - Place details: category, photos, description, extra information, and a clear **Verified / Unverified / OpenStreetMap** status.
@@ -215,6 +215,16 @@ Copy `.env.example` to `apps/web/.env.local`. All variables are optional.
 | `NEXT_PUBLIC_SATELLITE_ATTRIBUTION` | `Satellite imagery` | Attribution required by your imagery provider |
 | `NEXT_PUBLIC_SATELLITE_MAXZOOM` | `19` | Maximum zoom of the imagery |
 | `NEXT_PUBLIC_REPO_URL` | *(unset)* | Link to this repository in the footer |
+| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | *(unset: Realistic 3D off)* | Google Maps Platform key with the **Map Tiles API** enabled, for the Realistic 3D view |
+| `NEXT_PUBLIC_CESIUM_ION_TOKEN` | *(unset)* | Alternative to the Google key: loads Google Photorealistic 3D Tiles through Cesium ion |
+
+**Realistic 3D** (the cube button on the map) renders Google Photorealistic 3D Tiles with CesiumJS, the same technique as [gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view), with KampusOne landmarks, the campus outline, routes and your location drawn on top. To turn it on:
+
+1. In Google Cloud Console, create a project with billing, and enable the **Map Tiles API**.
+2. Create an API key. Restrict it to the Map Tiles API and to your site's domains (for example `kampusone-maps.vercel.app/*`).
+3. Set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` in Vercel and redeploy.
+
+Google's detailed 3D buildings only cover some cities; elsewhere you get 3D terrain with aerial imagery. Google's terms allow the tiles for visualisation only: they must not be cached or used to extract data, and Google's logo and attribution must stay visible (Cesium shows them). Nothing from Google is ever written into the KampusOne dataset.
 
 **Satellite imagery** must come from a provider whose terms allow your use, for example a MapTiler, Mapbox or Esri plan, or your own drone imagery served as tiles. Set the tile URL with your key and the attribution they require. No imagery provider is bundled by default.
 

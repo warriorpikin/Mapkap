@@ -10,3 +10,5 @@ coverage/
 
 # Generated from /data by scripts/sync-data.mjs
 apps/web/public/data/
+# Copied from node_modules/cesium by scripts/copy-cesium.mjs
+apps/web/public/cesium/

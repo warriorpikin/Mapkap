@@ -14,6 +14,10 @@ export const env = {
   glyphsUrl: process.env.NEXT_PUBLIC_GLYPHS_URL || DEFAULT_GLYPHS,
   overpassEndpoints: list(process.env.NEXT_PUBLIC_OVERPASS_ENDPOINTS),
   repoUrl: process.env.NEXT_PUBLIC_REPO_URL || '',
+  /** Google Maps Platform key with the Map Tiles API enabled (Realistic 3D view). */
+  googleMapsKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '',
+  /** Cesium ion token: alternative route to Google Photorealistic 3D Tiles (ion asset 2275207). */
+  cesiumIonToken: process.env.NEXT_PUBLIC_CESIUM_ION_TOKEN || '',
   satellite: ((): SatelliteSource | null => {
     const tiles = list(process.env.NEXT_PUBLIC_SATELLITE_TILES);
     if (!tiles.length) return null;
@@ -29,3 +33,6 @@ export const ATTRIBUTION =
   '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · ' +
   '<a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · ' +
   'Data <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
+
+/** True when the Realistic 3D view can load Google Photorealistic 3D Tiles. */
+export const realisticAvailable = Boolean(env.googleMapsKey || env.cesiumIonToken);

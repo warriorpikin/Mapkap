@@ -40,7 +40,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { loadDraft } from '@/lib/drafts';
-import { env } from '@/lib/env';
+import { env, realisticAvailable } from '@/lib/env';
 import { copyText, webFetcher } from '@/lib/platform';
 import { useTheme } from '@/lib/theme';
 import { useCampus } from '@/lib/use-campus';
@@ -53,6 +53,7 @@ import { Icon } from '../ui/Icon';
 import { DirectionsPanel, endpointLabel, type Endpoint } from './DirectionsPanel';
 import { MapControls, type LocateState } from './MapControls';
 import { PlacePanel } from './PlacePanel';
+import { RealisticView, type RealisticCamera } from './RealisticView';
 import { ResultRow, SearchBar } from './SearchBar';
 
 type PanelMode = 'none' | 'place' | 'directions' | 'category';
@@ -103,6 +104,9 @@ export function MapScreen({ universityId }: { universityId: string }) {
     // Only the first campus decides the initial camera; later switches fly.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [Boolean(campus)]);
+
+  // ---------- Realistic 3D ----------
+  const [realistic, setRealistic] = useState<RealisticCamera | null>(null);
 
   // ---------- UI state ----------
   const [panel, setPanel] = useState<PanelMode>('none');
@@ -527,6 +531,23 @@ export function MapScreen({ universityId }: { universityId: string }) {
   return (
     <div className={`map-screen${panel !== 'none' ? ' has-panel' : ''}`}>
       <div ref={mapEl} className="map-canvas" />
+      {realistic && (
+        <RealisticView
+          camera={realistic}
+          boundary={boundary}
+          landmarks={indexes?.landmarks.all() ?? []}
+          config={config}
+          theme={resolved}
+          route={panel === 'directions' || nav ? shownRoute : null}
+          selected={panel === 'place' ? selected : null}
+          fix={fix}
+          onSelect={(id) => {
+            const l = indexes?.landmarks.get(id);
+            if (l) select(l, false);
+          }}
+          onPoint={(pt) => onMapClick(null, pt)}
+        />
+      )}
 
       {!nav && !pickTarget && (
         <div className="search-area">
@@ -579,6 +600,19 @@ export function MapScreen({ universityId }: { universityId: string }) {
         setBasemap={setBasemap}
         themePreference={preference}
         setThemePreference={setPreference}
+        realistic={!!realistic}
+        onToggleRealistic={() => {
+          if (realistic) {
+            setRealistic(null);
+            return;
+          }
+          if (!realisticAvailable) {
+            setToast('Realistic 3D needs a Google Maps API key with the Map Tiles API enabled (see the README).');
+            return;
+          }
+          const cam = controller?.camera();
+          if (cam) setRealistic({ ...cam, center: cam.center });
+        }}
         locate={locate}
         onLocate={() => {
           if (locate === 'off') startLocation();

@@ -23,6 +23,8 @@ interface Props {
   onLocate: () => void;
   extra?: ReactNode;
   dataInfo?: ReactNode;
+  realistic: boolean;
+  onToggleRealistic: () => void;
 }
 
 export function MapControls(p: Props) {
@@ -57,11 +59,20 @@ export function MapControls(p: Props) {
 
   return (
     <div className="controls">
+      {!p.realistic && (
+        <div className="control-group">
+          <button aria-label="Layers and settings" aria-pressed={layersOpen} onClick={() => setLayersOpen((o) => !o)}>
+            <Icon name="layers" />
+          </button>
+        </div>
+      )}
       <div className="control-group">
-        <button aria-label="Layers and settings" aria-pressed={layersOpen} onClick={() => setLayersOpen((o) => !o)}>
-          <Icon name="layers" />
+        <button aria-label="Realistic 3D view" aria-pressed={p.realistic} onClick={p.onToggleRealistic} title={p.realistic ? 'Back to the map' : 'Realistic 3D (Google Photorealistic 3D Tiles)'}>
+          <Icon name="cube" />
         </button>
       </div>
+      {!p.realistic && (
+      <>
       <div className="control-group">
         <button aria-label="Zoom in" onClick={() => map?.zoomIn()}>
           <Icon name="plus" />
@@ -93,9 +104,11 @@ export function MapControls(p: Props) {
           </button>
         )}
       </div>
+      </>
+      )}
       {p.extra}
 
-      {layersOpen && (
+      {layersOpen && !p.realistic && (
         <div className="floating popover" role="dialog" aria-label="Map settings">
           <section>
             <h4>Map type</h4>

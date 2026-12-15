@@ -25,6 +25,8 @@ KampusOne Maps keeps **what a campus is** (data), **how it behaves** (engine) an
      • navigator.geolocation              • expo-location
      • Cache API                          • AsyncStorage / MMKV
      • DrawController (Studio)
+     • RealisticView: CesiumJS +
+       Google Photorealistic 3D Tiles
 ```
 
 ## Engine rules
