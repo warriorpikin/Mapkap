@@ -257,6 +257,7 @@ export function StudioScreen({ universityId }: { universityId: string }) {
       const remaining = diffDocs(editsSince, cur);
       const merged = remaining ? applyPatchToDoc(next, remaining) : next;
       syncedRef.current = next;
+      setUnsaved(patchSize(remaining));
       setSharedInfo({ rev: ov.rev, saves: ov.saves, updatedAt: ov.updatedAt, lastBy: ov.lastBy });
       setSharedUnavailable(null);
       setOthersSaved(null);
