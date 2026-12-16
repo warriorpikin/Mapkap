@@ -43,6 +43,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { clearDraft, loadDraft, saveDraft, type StudioDoc } from '@/lib/drafts';
 import { env } from '@/lib/env';
 import { copyText, downloadText, readFileText, webFetcher } from '@/lib/platform';
+import { getEditorName, fetchShared, saveShared, setEditorName } from '@/lib/shared-client';
+import { applyOverlay, applyPatchToDoc, diffDocs, patchSize, type SharedOverlay } from '@/lib/shared-map';
 import { useTheme } from '@/lib/theme';
 import { useCampus } from '@/lib/use-campus';
 import { useUniversity } from '@/lib/use-registry';
@@ -131,25 +133,67 @@ export function StudioScreen({ universityId }: { universityId: string }) {
     }
   }, [campusKey]);
 
-  const { loaded, indexes, stage, reload } = useCampus(university, campus, doc?.dataset ?? null);
+  const { loaded, indexes, stage, reload, rawCurated, shared, sharedError } = useCampus(university, campus, doc?.dataset ?? null);
+
+  // ---------- Shared saves ----------
+  // `synced` is the shared map as last loaded from the server: repository data + everyone's saves.
+  // Anything in `doc` that differs from it is this person's unsaved work.
+  const syncedRef = useRef<StudioDoc | null>(null);
+  const docRef = useRef<StudioDoc | null>(null);
+  docRef.current = doc;
+  const [sharedInfo, setSharedInfo] = useState<Pick<SharedOverlay, 'rev' | 'saves' | 'updatedAt' | 'lastBy'> | null>(null);
+  const [sharedUnavailable, setSharedUnavailable] = useState<string | null>(null);
+  const [unsaved, setUnsaved] = useState(0);
+  const [saving, setSaving] = useState(false);
+  const [othersSaved, setOthersSaved] = useState<string | null>(null);
+  const savingRef = useRef(false);
+  savingRef.current = saving;
+  const sharedRevRef = useRef<string | null>(null);
+  sharedRevRef.current = sharedInfo?.rev ?? null;
+
+  const repoDoc = useCallback((): StudioDoc | null => {
+    if (!rawCurated || !loaded || uniStyle === undefined) return null;
+    return { dataset: rawCurated, style: uniStyle ?? DEFAULT_STYLE_CONFIG, camera: loaded.campus.camera ?? {} };
+  }, [rawCurated, loaded, uniStyle]);
+
+  const syncedFrom = useCallback(
+    (ov: SharedOverlay | null): StudioDoc | null => {
+      const base = repoDoc();
+      if (!base) return null;
+      if (!ov) return base;
+      return {
+        dataset: applyOverlay(base.dataset, ov),
+        style: ov.style ? resolveStyleConfig(ov.style) : base.style,
+        camera: ov.camera ?? base.camera,
+      };
+    },
+    [repoDoc],
+  );
 
   const baseDoc = useMemo<StudioDoc | null>(() => {
     if (!loaded || uniStyle === undefined) return null;
-    return { dataset: loaded.curated, style: uniStyle ?? DEFAULT_STYLE_CONFIG, camera: loaded.campus.camera ?? {} };
-  }, [loaded, uniStyle]);
+    return syncedFrom(shared) ?? { dataset: loaded.curated, style: uniStyle ?? DEFAULT_STYLE_CONFIG, camera: loaded.campus.camera ?? {} };
+  }, [loaded, uniStyle, shared, syncedFrom]);
 
   useEffect(() => {
     if (!baseDoc || !university || !campus || !campusKey) return;
     if (docFor.current === campusKey || loaded?.campus.id !== campus.id) return;
     docFor.current = campusKey;
+    syncedRef.current = baseDoc;
+    setSharedInfo(shared ? { rev: shared.rev, saves: shared.saves, updatedAt: shared.updatedAt, lastBy: shared.lastBy } : null);
+    setSharedUnavailable(shared ? null : sharedError);
+    setOthersSaved(null);
     const d = loadDraft(university.id, campus.id);
-    const initial = d?.doc ?? baseDoc;
+    // Old drafts were full copies of the repository data: keep only what the person changed.
+    const legacyBase = d?.legacyDoc ? repoDoc() : null;
+    const pending = d?.pending ?? (d?.legacyDoc && legacyBase ? diffDocs(legacyBase, d.legacyDoc) : null);
+    const initial = pending ? applyPatchToDoc(baseDoc, pending) : baseDoc;
     historyRef.current = new History(initial);
-    dirty.current = false;
+    dirty.current = !!pending;
     setDoc(initial);
     setSavedAt(d?.savedAt ?? null);
-    if (d) setToast(`Restored your local draft from ${new Date(d.savedAt).toLocaleString()}`);
-  }, [baseDoc, university, campus, campusKey, loaded]);
+    if (pending) setToast(`Welcome back: ${patchSize(pending)} unsaved change(s) restored. Tap Save to share them.`);
+  }, [baseDoc, university, campus, campusKey, loaded, shared, sharedError, repoDoc]);
 
   const apply = useCallback((next: StudioDoc, mode: 'push' | 'replace' = 'push', key?: string) => {
     const h = historyRef.current;
@@ -181,18 +225,102 @@ export function StudioScreen({ universityId }: { universityId: string }) {
     bump((n) => n + 1);
   }, []);
 
-  // Persist drafts (debounced)
+  // Keep unsaved work on this device (debounced), so people can close the tab and continue later.
   useEffect(() => {
     if (!doc || !dirty.current || !university || !campus) return;
     const t = setTimeout(() => {
-      const r = saveDraft(university.id, campus.id, doc);
+      const synced = syncedRef.current;
+      if (!synced) return;
+      const pending = diffDocs(synced, doc);
+      setUnsaved(patchSize(pending));
+      if (!pending) {
+        clearDraft(university.id, campus.id);
+        setSavedAt(null);
+        setSaveError(null);
+        return;
+      }
+      const r = saveDraft(university.id, campus.id, pending);
       if (r.ok) {
         setSavedAt(r.savedAt);
         setSaveError(null);
       } else setSaveError(r.error);
-    }, 500);
+    }, 400);
     return () => clearTimeout(t);
   }, [doc, university, campus]);
+
+  /** Moves this person onto a newer shared map, keeping any edits not yet in it. */
+  const rebase = useCallback(
+    (ov: SharedOverlay, editsSince: StudioDoc) => {
+      const next = syncedFrom(ov);
+      const cur = docRef.current;
+      if (!next || !cur) return;
+      const remaining = diffDocs(editsSince, cur);
+      const merged = remaining ? applyPatchToDoc(next, remaining) : next;
+      syncedRef.current = next;
+      setSharedInfo({ rev: ov.rev, saves: ov.saves, updatedAt: ov.updatedAt, lastBy: ov.lastBy });
+      setSharedUnavailable(null);
+      setOthersSaved(null);
+      historyRef.current = new History(merged);
+      lastKey.current = null;
+      dirty.current = true;
+      setDoc(merged);
+      bump((n) => n + 1);
+    },
+    [syncedFrom],
+  );
+
+  const saveToShared = useCallback(async () => {
+    const synced = syncedRef.current;
+    const sent = docRef.current;
+    if (!synced || !sent || !university || !campus || saving) return;
+    const patch = diffDocs(synced, sent);
+    if (!patch) {
+      setToast('Nothing new to save.');
+      return;
+    }
+    let name = getEditorName();
+    if (!name) {
+      name = (window.prompt('Your name (shown to others with your saves). You can leave it empty.') ?? '').trim();
+      if (name) setEditorName(name);
+    }
+    setSaving(true);
+    const r = await saveShared(university.id, campus.id, patch, name || null);
+    setSaving(false);
+    if (!r.ok) {
+      setSaveError(r.error);
+      setToast(r.error);
+      return;
+    }
+    rebase(r.overlay, sent);
+    setSaveError(null);
+    setToast(`Saved. Everyone with the link now sees your ${patchSize(patch)} change(s).`);
+  }, [university, campus, saving, rebase]);
+
+  const hasDoc = !!doc;
+  // See other people's saves: check every 20 s while the tab is open.
+  useEffect(() => {
+    if (!university || !campus || !hasDoc || sharedUnavailable) return;
+    const uni = university.id;
+    const cam = campus.id;
+    const id = setInterval(async () => {
+      if (document.visibilityState !== 'visible' || savingRef.current) return;
+      const r = await fetchShared(uni, cam);
+      if (!r.ok || savingRef.current || r.overlay.rev === sharedRevRef.current) return;
+      const synced = syncedRef.current;
+      const cur = docRef.current;
+      if (!synced || !cur) return;
+      const who = r.overlay.lastBy ?? 'Someone';
+      if (!diffDocs(synced, cur)) {
+        // Nothing unsaved here: just show the newest map.
+        rebase(r.overlay, synced);
+        setToast(`${who} saved changes. The map is up to date.`);
+      } else {
+        // Don't disturb unsaved work; their changes merge in when this person saves.
+        setOthersSaved(`${who} saved changes. Tap Save to share yours and see theirs.`);
+      }
+    }, 20_000);
+    return () => clearInterval(id);
+  }, [university, campus, hasDoc, sharedUnavailable, rebase]);
 
   const style = doc?.style ?? uniStyle ?? DEFAULT_STYLE_CONFIG;
   const dataset = doc?.dataset ?? loaded?.curated ?? null;
@@ -639,7 +767,18 @@ export function StudioScreen({ universityId }: { universityId: string }) {
           </select>
         )}
         <span className="spacer" />
-        <span className="small muted hide-mobile">{loadingText ?? (saveError ? <span style={{ color: 'var(--danger)' }}>{saveError}</span> : savedAt ? `Draft saved ${new Date(savedAt).toLocaleTimeString()}` : 'No local changes')}</span>
+        <span className="small muted hide-mobile">
+          {loadingText ??
+            (saveError ? (
+              <span style={{ color: 'var(--danger)' }}>{saveError}</span>
+            ) : unsaved ? (
+              `${unsaved} unsaved change(s) · kept on this device`
+            ) : sharedInfo?.updatedAt ? (
+              `All saved · last save ${new Date(sharedInfo.updatedAt).toLocaleString()}${sharedInfo.lastBy ? ` by ${sharedInfo.lastBy}` : ''}`
+            ) : (
+              'No changes yet'
+            ))}
+        </span>
         <button className="icon-btn" onClick={undo} disabled={!h?.canUndo} aria-label="Undo" title="Undo (Ctrl+Z)">
           <Icon name="undo" />
         </button>
@@ -649,10 +788,24 @@ export function StudioScreen({ universityId }: { universityId: string }) {
         <a className="btn btn-sm hide-mobile" href={previewHref} target="_blank" rel="noopener" title="Open the public map with your draft (only in this browser)">
           <Icon name="eye" size={16} /> Preview
         </a>
-        <button className="btn btn-sm btn-primary" onClick={exportCampus} disabled={!doc} title="Download the campus GeoJSON">
+        <button className="btn btn-sm hide-mobile" onClick={exportCampus} disabled={!doc} title="Download the campus GeoJSON">
           <Icon name="download" size={16} /> Export
         </button>
+        <button
+          className="btn btn-sm btn-primary"
+          onClick={saveToShared}
+          disabled={!doc || saving || !!sharedUnavailable || !unsaved}
+          title={sharedUnavailable ?? 'Save for everyone with the link'}
+        >
+          <Icon name="check" size={16} /> {saving ? 'Saving…' : unsaved ? `Save (${unsaved})` : 'Saved'}
+        </button>
       </header>
+      {(othersSaved || sharedUnavailable) && (
+        <div className={`notice ${sharedUnavailable ? 'notice-danger' : 'notice-warn'}`} style={{ margin: 0, borderRadius: 0 }} role="status">
+          <Icon name={sharedUnavailable ? 'alert' : 'info'} size={16} />
+          <span>{sharedUnavailable ? `Shared saving is unavailable: ${sharedUnavailable} Your work is kept on this device.` : othersSaved}</span>
+        </div>
+      )}
 
       <nav className="studio-tools" aria-label="Tools">
         {TOOLS.map((t) => (
@@ -834,6 +987,8 @@ export function StudioScreen({ universityId }: { universityId: string }) {
               loaded={loaded}
               savedAt={savedAt}
               saveError={saveError}
+              unsaved={unsaved}
+              sharedInfo={sharedInfo}
               campusFile={campus.dataset ?? `universities/${universityId}/${campus.id}.geojson`}
               onImport={(m) => {
                 importMode.current = m;
@@ -844,15 +999,17 @@ export function StudioScreen({ universityId }: { universityId: string }) {
               onExportUniversity={exportUniversity}
               onCopy={async () => setToast((await copyText(exportDataset(doc.dataset))) ? 'GeoJSON copied' : 'Copy failed — use Export instead')}
               onReset={() => {
-                if (!baseDoc || !university || !campus) return;
-                if (!window.confirm('Discard all local changes for this campus? This cannot be undone.')) return;
+                const synced = syncedRef.current;
+                if (!synced || !university || !campus) return;
+                if (!window.confirm('Discard your unsaved changes for this campus? Saved changes stay. This cannot be undone.')) return;
                 clearDraft(university.id, campus.id);
-                historyRef.current = new History(baseDoc);
+                historyRef.current = new History(synced);
                 dirty.current = false;
-                setDoc(baseDoc);
+                setDoc(synced);
+                setUnsaved(0);
                 setSavedAt(null);
                 setSelection(null);
-                setToast('Local draft discarded.');
+                setToast('Unsaved changes discarded.');
               }}
               onRefreshOsm={() => reload(true)}
             />

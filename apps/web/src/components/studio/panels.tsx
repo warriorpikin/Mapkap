@@ -388,6 +388,8 @@ export function DataPanel({
   loaded,
   savedAt,
   saveError,
+  unsaved,
+  sharedInfo,
   campusFile,
   onImport,
   onExportDataset,
@@ -402,6 +404,8 @@ export function DataPanel({
   loaded: LoadedCampus | null;
   savedAt: string | null;
   saveError: string | null;
+  unsaved: number;
+  sharedInfo: { saves: number; updatedAt: string | null; lastBy: string | null } | null;
   campusFile: string;
   onImport: (mode: 'merge' | 'replace') => void;
   onExportDataset: () => void;
@@ -444,7 +448,13 @@ export function DataPanel({
         )}
         <div className={`notice${saveError ? ' notice-danger' : ''}`}>
           <Icon name={saveError ? 'alert' : 'info'} size={16} />
-          <span>{saveError ?? (savedAt ? `Draft saved in this browser at ${new Date(savedAt).toLocaleTimeString()}. Nothing is published until you export and commit.` : 'No local changes.')}</span>
+          <span>
+            {saveError ??
+              (unsaved
+                ? `${unsaved} unsaved change(s), kept on this device${savedAt ? ` (${new Date(savedAt).toLocaleTimeString()})` : ''}. Tap Save so everyone with the link sees them.`
+                : 'Everything here is saved and visible to everyone with the link.')}
+            {sharedInfo?.saves ? ` ${sharedInfo.saves} save(s) so far${sharedInfo.updatedAt ? `, latest ${new Date(sharedInfo.updatedAt).toLocaleString()}` : ''}${sharedInfo.lastBy ? ` by ${sharedInfo.lastBy}` : ''}.` : ''}
+          </span>
         </div>
       </section>
 
@@ -465,7 +475,7 @@ export function DataPanel({
           </button>
         </div>
         <p className="small muted">
-          To publish: replace <span className="mono">data/{campusFile}</span> with the exported file, run <span className="mono">npm run validate:data</span>, and open a pull request.
+          Exports include everyone&apos;s saved changes. To make them permanent in the repository: replace <span className="mono">data/{campusFile}</span> with the exported file, run <span className="mono">npm run validate:data</span>, and open a pull request.
         </p>
       </section>
 
@@ -501,9 +511,9 @@ export function DataPanel({
       <section>
         <h3>Reset</h3>
         <button className="btn btn-sm btn-danger" onClick={onReset}>
-          Discard local draft
+          Discard unsaved changes
         </button>
-        <p className="small muted">Restores the committed dataset and style. Export first if you want to keep your work.</p>
+        <p className="small muted">Goes back to the last saved shared map. Changes already saved are not affected.</p>
       </section>
     </div>
   );

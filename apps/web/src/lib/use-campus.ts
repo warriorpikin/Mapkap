@@ -13,6 +13,8 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { env } from './env';
 import { createWebCache, webFetcher } from './platform';
+import { fetchShared } from './shared-client';
+import { applyOverlay, type SharedOverlay } from './shared-map';
 
 const cache = typeof window !== 'undefined' ? createWebCache() : undefined;
 
@@ -22,6 +24,11 @@ export interface CampusState {
   stage: LoadStage | 'idle';
   error: string | null;
   reload: (force?: boolean) => void;
+  /** The dataset as committed in the repository, before shared saves. */
+  rawCurated: CampusDataset | null;
+  /** Everyone's shared saves (null if shared saving is unavailable or failed). */
+  shared: SharedOverlay | null;
+  sharedError: string | null;
 }
 
 /**
@@ -35,12 +42,16 @@ export function useCampus(university?: UniversityConfig, campus?: CampusConfig, 
   const [error, setError] = useState<string | null>(null);
   const [nonce, setNonce] = useState(0);
   const force = useRef(false);
+  const [rawCurated, setRawCurated] = useState<CampusDataset | null>(null);
+  const [shared, setShared] = useState<SharedOverlay | null>(null);
+  const [sharedError, setSharedError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!university || !campus) return;
     const ctrl = new AbortController();
     setError(null);
     setStage('dataset');
+    const sharedP = fetchShared(university.id, campus.id, ctrl.signal);
     loadCampus(university, campus, {
       dataBaseUrl: env.dataBaseUrl,
       fetcher: webFetcher,
@@ -50,9 +61,15 @@ export function useCampus(university?: UniversityConfig, campus?: CampusConfig, 
       forceRefresh: force.current,
       onProgress: (s) => setStage(s),
     })
-      .then((l) => {
+      .then(async (l) => {
         force.current = false;
-        setLoaded(l);
+        // Everyone sees what anyone saved in the Studio: repository data + shared saves.
+        const sr = await sharedP;
+        if (ctrl.signal.aborted) return;
+        setRawCurated(l.curated);
+        setShared(sr.ok ? sr.overlay : null);
+        setSharedError(sr.ok ? null : sr.error);
+        setLoaded(sr.ok ? { ...l, curated: applyOverlay(l.curated, sr.overlay) } : l);
         setStage('done');
       })
       .catch((e: unknown) => {
@@ -81,5 +98,5 @@ export function useCampus(university?: UniversityConfig, campus?: CampusConfig, 
     setNonce((n) => n + 1);
   }, []);
 
-  return useMemo(() => ({ loaded, indexes, stage, error, reload }), [loaded, indexes, stage, error, reload]);
+  return useMemo(() => ({ loaded, indexes, stage, error, reload, rawCurated, shared, sharedError }), [loaded, indexes, stage, error, reload, rawCurated, shared, sharedError]);
 }

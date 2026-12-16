@@ -22,6 +22,7 @@ import {
   osmFootprintsToGeoJSON,
   pathsToGeoJSON,
   resolveStyleConfig,
+  type CampusDataset,
   routeToGeoJSON,
   selectionToGeoJSON,
   userToGeoJSON,
@@ -40,6 +41,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { loadDraft } from '@/lib/drafts';
+import { applyPatchToDoc } from '@/lib/shared-map';
 import { env, realisticAvailable } from '@/lib/env';
 import { copyText, webFetcher } from '@/lib/platform';
 import { useTheme } from '@/lib/theme';
@@ -86,10 +88,23 @@ export function MapScreen({ universityId }: { universityId: string }) {
       .then((j) => j && setUniStyle(resolveStyleConfig(j)))
       .catch(() => undefined);
   }, [university]);
-  const config = draft?.doc.style ?? uniStyle ?? DEFAULT_STYLE_CONFIG;
-
-  const { loaded, indexes, stage, error: loadError, reload } = useCampus(university, campus, draft?.doc.dataset ?? null);
-  const curated = draft?.doc.dataset ?? loaded?.curated ?? null;
+  // Hook order: the draft is applied on top of the shared map once it has loaded.
+  const [draftData, setDraftData] = useState<{ dataset: CampusDataset; style?: StyleConfig } | null>(null);
+  const { loaded, indexes, stage, error: loadError, reload, shared } = useCampus(university, campus, draftData?.dataset ?? null);
+  const baseStyle = useMemo(() => (shared?.style ? resolveStyleConfig(shared.style) : uniStyle ?? DEFAULT_STYLE_CONFIG), [shared, uniStyle]);
+  useEffect(() => {
+    if (!draft || !loaded) {
+      setDraftData(null);
+      return;
+    }
+    if (draft.legacyDoc) setDraftData({ dataset: draft.legacyDoc.dataset, style: draft.legacyDoc.style });
+    else {
+      const d = applyPatchToDoc({ dataset: loaded.curated, style: baseStyle, camera: {} }, draft.pending);
+      setDraftData({ dataset: d.dataset, style: d.style });
+    }
+  }, [draft, loaded, baseStyle]);
+  const config = draftData?.style ?? baseStyle;
+  const curated = draftData?.dataset ?? loaded?.curated ?? null;
   const boundary = useMemo(() => datasetBoundary(curated) ?? loaded?.osmBoundary?.geometry ?? null, [curated, loaded]);
 
   // ---------- Map ----------
@@ -585,7 +600,7 @@ export function MapScreen({ universityId }: { universityId: string }) {
             <div className="notice notice-warn floating" style={{ alignSelf: 'flex-start' }}>
               <Icon name="edit" size={16} />
               <span>
-                Previewing your local Studio draft (saved {new Date(draft.savedAt).toLocaleString()}). Only you can see it.
+                Previewing your unsaved Studio changes (from {new Date(draft.savedAt).toLocaleString()}). Only you can see them until you tap Save in the Studio.
               </span>
             </div>
           )}
