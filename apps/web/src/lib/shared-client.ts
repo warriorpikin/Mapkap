@@ -1,8 +1,9 @@
+import { editorKey } from './editor';
 import type { MapPatch, SharedOverlay } from './shared-map';
 
 const url = (uni: string, campus: string) => `/api/shared/${encodeURIComponent(uni)}/${encodeURIComponent(campus)}`;
 
-export type SharedResult = { ok: true; overlay: SharedOverlay } | { ok: false; error: string; unavailable?: boolean };
+export type SharedResult = { ok: true; overlay: SharedOverlay } | { ok: false; error: string; unavailable?: boolean; needsLink?: boolean };
 
 async function parse(r: Response): Promise<SharedResult> {
   let j: unknown = null;
@@ -13,7 +14,7 @@ async function parse(r: Response): Promise<SharedResult> {
   }
   if (r.ok && j && typeof j === 'object' && (j as SharedOverlay).v === 1) return { ok: true, overlay: j as SharedOverlay };
   const error = (j as { error?: string } | null)?.error ?? `Server error (${r.status})`;
-  return { ok: false, error, unavailable: r.status === 503 || r.status === 404 };
+  return { ok: false, error, unavailable: r.status === 503 || r.status === 404, needsLink: r.status === 401 };
 }
 
 export async function fetchShared(uni: string, campus: string, signal?: AbortSignal): Promise<SharedResult> {
@@ -28,7 +29,7 @@ export async function saveShared(uni: string, campus: string, patch: MapPatch, b
   try {
     const r = await fetch(url(uni, campus), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(editorKey() ? { Authorization: `Bearer ${editorKey()}` } : {}) },
       body: JSON.stringify({ patch, by }),
     });
     if (r.status === 202) {

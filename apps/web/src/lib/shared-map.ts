@@ -165,7 +165,7 @@ export function applyPatchToDoc<T extends DocLike>(doc: T, p: MapPatch): T {
 // ---------------------------------------------------------------------------
 
 export const MAX_PATCH_FEATURES = 5000;
-export const ID_RE = /^[a-z0-9][a-z0-9_-]{0,39}$/;
+export const ID_RE = /^[a-z0-9][a-z0-9_-]{0,119}$/;
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 
