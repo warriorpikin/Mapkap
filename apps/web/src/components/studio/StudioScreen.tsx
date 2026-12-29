@@ -40,10 +40,12 @@ import {
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { categoryFor, type LivePlace } from '@/lib/campus-one';
 import { clearDraft, loadDraft, saveDraft, type StudioDoc } from '@/lib/drafts';
+import { campusOne, useEditor } from '@/lib/editor';
 import { env } from '@/lib/env';
 import { copyText, downloadText, readFileText, webFetcher } from '@/lib/platform';
-import { getEditorName, fetchShared, saveShared, setEditorName } from '@/lib/shared-client';
+import { getEditorName, fetchShared, saveShared } from '@/lib/shared-client';
 import { applyOverlay, applyPatchToDoc, diffDocs, patchSize, type SharedOverlay } from '@/lib/shared-map';
 import { useTheme } from '@/lib/theme';
 import { useCampus } from '@/lib/use-campus';
@@ -55,6 +57,7 @@ import { webLocation } from '@/map/web-location';
 import { SearchBar } from '../map/SearchBar';
 import { Toast } from '../ui/common';
 import { Icon, type IconName } from '../ui/Icon';
+import { DeploySheet } from './DeploySheet';
 import { FeatureEditor, OsmFeatureView } from './FeatureEditor';
 import { CameraPanel, DataPanel, LayersPanel, StylePanel } from './panels';
 
@@ -97,6 +100,8 @@ export function StudioScreen({ universityId }: { universityId: string }) {
   const selectParam = params.get('select');
   const { university, campus, error: registryError } = useUniversity(universityId, campusParam);
   const { resolved } = useTheme();
+  const { editor, state: editorState } = useEditor();
+  const [deploying, setDeploying] = useState(false);
 
   // ---------- Base style ----------
   const [uniStyle, setUniStyle] = useState<StyleConfig | null | undefined>(undefined);
@@ -270,32 +275,30 @@ export function StudioScreen({ universityId }: { universityId: string }) {
     [syncedFrom],
   );
 
-  const saveToShared = useCallback(async () => {
+  /** Saves for the whole team. Returns what went wrong, or null once everything is saved. */
+  const saveAll = useCallback(async (): Promise<string | null> => {
     const synced = syncedRef.current;
     const sent = docRef.current;
-    if (!synced || !sent || !university || !campus || saving) return;
+    if (!synced || !sent || !university || !campus) return 'The map is still loading. Try again.';
+    if (savingRef.current) return 'Still saving. Try again in a moment.';
     const patch = diffDocs(synced, sent);
-    if (!patch) {
-      setToast('Nothing new to save.');
-      return;
-    }
-    let name = getEditorName();
-    if (!name) {
-      name = (window.prompt('Your name (shown to others with your saves). You can leave it empty.') ?? '').trim();
-      if (name) setEditorName(name);
-    }
+    if (!patch) return null;
     setSaving(true);
-    const r = await saveShared(university.id, campus.id, patch, name || null);
+    const r = await saveShared(university.id, campus.id, patch, getEditorName() || editor?.label || null);
     setSaving(false);
     if (!r.ok) {
       setSaveError(r.error);
-      setToast(r.error);
-      return;
+      return r.error;
     }
     rebase(r.overlay, sent);
     setSaveError(null);
-    setToast(`Saved. Everyone with the link now sees your ${patchSize(patch)} change(s).`);
-  }, [university, campus, saving, rebase]);
+    return null;
+  }, [university, campus, rebase, editor]);
+  const saveToShared = useCallback(async () => {
+    const n = unsaved;
+    const problem = await saveAll();
+    setToast(problem ?? (n ? `Saved ${n} change${n === 1 ? '' : 's'} for the team.` : 'Everything is saved.'));
+  }, [saveAll, unsaved]);
 
   const hasDoc = !!doc;
   // See other people's saves: check every 20 s while the tab is open.
@@ -658,6 +661,67 @@ export function StudioScreen({ universityId }: { universityId: string }) {
     setToast('Copied into the KampusOne dataset as unverified. Correct it, then mark it verified.');
   };
 
+  // ---------- What the app already shows ----------
+  const [livePlaces, setLivePlaces] = useState<LivePlace[] | null>(null);
+  const [liveHidden, setLiveHidden] = useState(false);
+  const platformId = campus?.platformId;
+  useEffect(() => {
+    setLivePlaces(null);
+    setLiveHidden(false);
+    if (!editor || !platformId) return;
+    let alive = true;
+    void campusOne<{ places: LivePlace[] }>(`map-editor/campuses/${platformId}/places`).then((r) => {
+      if (alive && r.ok) setLivePlaces(r.data.places);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [editor, platformId]);
+  const missingHere = useMemo(() => {
+    if (!livePlaces || !doc) return [];
+    const plain = (v: string) => v.normalize('NFKC').toLowerCase().trim();
+    const known = new Set<string>();
+    for (const f of doc.dataset.features) for (const v of [f.properties.name, f.properties.osmRef, ...(f.properties.aliases ?? [])]) if (v) known.add(plain(v));
+    return livePlaces.filter((p) => ![p.name, p.osmRef ?? '', ...p.aliases].some((v) => v && known.has(plain(v))));
+  }, [livePlaces, doc]);
+  const bringIn = () => {
+    const h = historyRef.current;
+    if (!h || !missingHere.length) return;
+    let dataset = h.value.dataset;
+    for (const p of missingHere) {
+      const f = newFeature('landmark', { type: 'Point', coordinates: [p.lng, p.lat] }, {
+        name: p.name,
+        aliases: p.aliases,
+        category: categoryFor(p),
+        ...(p.description ? { description: p.description } : {}),
+        ...(p.osmRef ? { osmRef: p.osmRef } : {}),
+        verification: { status: p.checked ? 'verified' : 'unverified', source: 'Campus One app' },
+      });
+      const id = `app_${p.id.replace(/-/g, '').slice(0, 12)}`;
+      dataset = addFeature(dataset, { ...f, id, properties: { ...f.properties, id } });
+    }
+    apply({ ...h.value, dataset });
+    setToast(`${missingHere.length} places from the app are on this map now. Save to keep them.`);
+  };
+  /** The person has stood there, or is sure: their position replaces the app's. */
+  const markChecked = (ids: string[]) => {
+    const h = historyRef.current;
+    if (!h) return;
+    let dataset = h.value.dataset;
+    for (const id of ids) {
+      const f = findFeature(dataset, id);
+      if (f) dataset = updateFeature(dataset, id, { properties: { verification: { ...f.properties.verification, status: 'verified', source: f.properties.verification?.source || `Checked by ${getEditorName() || editor?.label || 'the map team'}` } } });
+    }
+    apply({ ...h.value, dataset });
+  };
+  const showFeature = (id: string) => {
+    const f = docRef.current ? findFeature(docRef.current.dataset, id) : undefined;
+    if (!f) return;
+    setSelection({ kind: 'curated', id });
+    setTab('feature');
+    controller?.fitBBox(geometryBBox(f.geometry), { maxZoom: 19 });
+  };
+
   // ---------- Import / export ----------
   const geojsonInput = useRef<HTMLInputElement>(null);
   const styleInput = useRef<HTMLInputElement>(null);
@@ -752,7 +816,7 @@ export function StudioScreen({ universityId }: { universityId: string }) {
           <Icon name="back" />
         </Link>
         <span className="title">
-          Studio · {university?.shortName ?? '…'}
+          {university?.shortName ?? '…'}
           <span className="muted hide-mobile" style={{ fontWeight: 400 }}>
             {' '}
             {university?.name}
@@ -780,25 +844,30 @@ export function StudioScreen({ universityId }: { universityId: string }) {
               'No changes yet'
             ))}
         </span>
-        <button className="icon-btn" onClick={undo} disabled={!h?.canUndo} aria-label="Undo" title="Undo (Ctrl+Z)">
+        <button className="icon-btn hide-mobile" onClick={undo} disabled={!h?.canUndo} aria-label="Undo" title="Undo (Ctrl+Z)">
           <Icon name="undo" />
         </button>
-        <button className="icon-btn" onClick={redo} disabled={!h?.canRedo} aria-label="Redo" title="Redo (Ctrl+Shift+Z)">
+        <button className="icon-btn hide-mobile" onClick={redo} disabled={!h?.canRedo} aria-label="Redo" title="Redo (Ctrl+Shift+Z)">
           <Icon name="redo" />
         </button>
         <a className="btn btn-sm hide-mobile" href={previewHref} target="_blank" rel="noopener" title="Open the public map with your draft (only in this browser)">
           <Icon name="eye" size={16} /> Preview
         </a>
-        <button className="btn btn-sm hide-mobile" onClick={exportCampus} disabled={!doc} title="Download the campus GeoJSON">
-          <Icon name="download" size={16} /> Export
+        <button
+          className="btn btn-sm"
+          onClick={() => void saveToShared()}
+          disabled={!doc || saving || !!sharedUnavailable || !unsaved || !editor}
+          title={sharedUnavailable ?? (editor ? 'Save for the team' : 'Open your Campus One map link to save')}
+        >
+          <Icon name="check" size={16} /> {saving ? 'Saving…' : unsaved ? `Save ${unsaved}` : 'Saved'}
         </button>
         <button
           className="btn btn-sm btn-primary"
-          onClick={saveToShared}
-          disabled={!doc || saving || !!sharedUnavailable || !unsaved}
-          title={sharedUnavailable ?? 'Save for everyone with the link'}
+          onClick={() => setDeploying(true)}
+          disabled={!doc || !editor || !campus?.platformId || !!sharedUnavailable}
+          title={!editor ? 'Open your Campus One map link to deploy' : !campus?.platformId ? 'This campus is not in the app yet. Add it on the schools page.' : 'Save, check and put this map live in the app'}
         >
-          <Icon name="check" size={16} /> {saving ? 'Saving…' : unsaved ? `Save (${unsaved})` : 'Saved'}
+          <Icon name="upload" size={16} /> Deploy live
         </button>
       </header>
       {(othersSaved || sharedUnavailable) && (
@@ -807,6 +876,29 @@ export function StudioScreen({ universityId }: { universityId: string }) {
           <span>{sharedUnavailable ? `Shared saving is unavailable: ${sharedUnavailable} Your work is kept on this device.` : othersSaved}</span>
         </div>
       )}
+
+      <div className="studio-notes">
+        {(editorState === 'none' || editorState === 'ended') && (
+          <div className="notice">
+            <Icon name="info" size={16} />
+            <span>{editorState === 'ended' ? 'Your map link has ended.' : 'You are looking around.'} Your drawing stays on this device. To save or deploy, open the map link a Campus One admin sent you.</span>
+          </div>
+        )}
+        {missingHere.length > 0 && !liveHidden && (
+          <div className="notice notice-ok">
+            <Icon name="download" size={16} />
+            <span>
+              The app shows {missingHere.length} {missingHere.length === 1 ? 'place that is' : 'places that are'} not on this map yet.
+            </span>
+            <button className="btn btn-sm" onClick={bringIn}>
+              Bring {missingHere.length === 1 ? 'it' : 'them'} in
+            </button>
+            <button className="icon-btn" onClick={() => setLiveHidden(true)} aria-label="Hide this">
+              <Icon name="close" size={16} />
+            </button>
+          </div>
+        )}
+      </div>
 
       <nav className="studio-tools" aria-label="Tools">
         {TOOLS.map((t) => (
@@ -829,15 +921,15 @@ export function StudioScreen({ universityId }: { universityId: string }) {
         >
           <Icon name={recording ? 'stop' : 'record'} />
         </button>
-        <hr />
-        <button
-          className="icon-btn"
-          onClick={() => setTab('data')}
-          title="Import and export"
-          aria-label="Import and export"
-        >
-          <Icon name="upload" />
-        </button>
+        <span className="only-mobile">
+          <hr />
+          <button className="icon-btn" onClick={undo} disabled={!h?.canUndo} aria-label="Undo">
+            <Icon name="undo" />
+          </button>
+          <button className="icon-btn" onClick={redo} disabled={!h?.canRedo} aria-label="Redo">
+            <Icon name="redo" />
+          </button>
+        </span>
       </nav>
 
       <div className="studio-map">
@@ -1057,6 +1149,19 @@ export function StudioScreen({ universityId }: { universityId: string }) {
           }
         }}
       />
+      {deploying && editor && university && campus && (
+        <DeploySheet
+          university={university}
+          campus={campus}
+          editor={editor}
+          unsaved={unsaved}
+          save={saveAll}
+          dataset={() => docRef.current?.dataset ?? null}
+          onMarkChecked={markChecked}
+          onShow={showFeature}
+          onClose={() => setDeploying(false)}
+        />
+      )}
       <Toast message={toast} onDone={() => setToast(null)} />
     </div>
   );

@@ -1,5 +1,7 @@
 import { list, put } from '@vercel/blob';
 import { NextResponse } from 'next/server';
+import { platformCampus } from '@/lib/campus-one';
+import { checkEditor, listedUniversities } from '@/lib/campus-one-server';
 import { cleanName, emptyOverlay, foldPatch, ID_RE, validatePatch, type SharedOverlay, type StoredPatch } from '@/lib/shared-map';
 
 export const runtime = 'nodejs';
@@ -142,6 +144,11 @@ export async function POST(req: Request, { params }: Params) {
   if (!id) return fail(400, 'Unknown university or campus.');
   if (!configured()) return fail(503, 'Shared saving is not set up on this server yet.');
 
+  // The saved map can go live in the app, so only people with a link from Campus One may change it.
+  const listed = await listedUniversities().catch(() => []);
+  const who = await checkEditor(req.headers.get('authorization'), platformCampus(listed, id.u, id.c));
+  if (!who.ok) return fail(who.status, who.error);
+
   const text = await req.text();
   if (text.length > MAX_BODY) return fail(413, 'This save is too large (over 4 MB). Large embedded photos are the usual cause: remove some and save again.');
   let body: unknown;
@@ -154,7 +161,7 @@ export async function POST(req: Request, { params }: Params) {
   const v = validatePatch(b.patch);
   if (!v.ok) return fail(400, v.error);
 
-  const stored: StoredPatch = { v: 1, at: new Date().toISOString(), by: cleanName(b.by), patch: v.patch };
+  const stored: StoredPatch = { v: 1, at: new Date().toISOString(), by: cleanName(b.by) ?? cleanName(who.editor.label), patch: v.patch };
   const name = `${stamp()}-${crypto.randomUUID().slice(0, 8)}`;
   try {
     await put(`${prefixFor(id.u, id.c)}p/${name}.json`, JSON.stringify(stored), {

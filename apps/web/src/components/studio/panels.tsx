@@ -452,47 +452,39 @@ export function DataPanel({
             {saveError ??
               (unsaved
                 ? `${unsaved} unsaved change(s), kept on this device${savedAt ? ` (${new Date(savedAt).toLocaleTimeString()})` : ''}. Tap Save so everyone with the link sees them.`
-                : 'Everything here is saved and visible to everyone with the link.')}
+                : 'Everything here is saved for the team.')}
             {sharedInfo?.saves ? ` ${sharedInfo.saves} save(s) so far${sharedInfo.updatedAt ? `, latest ${new Date(sharedInfo.updatedAt).toLocaleString()}` : ''}${sharedInfo.lastBy ? ` by ${sharedInfo.lastBy}` : ''}.` : ''}
           </span>
         </div>
       </section>
 
-      <section>
-        <h3>Export</h3>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <button className="btn btn-primary" onClick={onExportDataset}>
-            <Icon name="download" size={17} /> Campus GeoJSON
+      <details className="files">
+        <summary>Files</summary>
+        <p className="small muted">Keep a copy, or bring in shapes from another map tool. Points become places, lines become paths and shapes become buildings.</p>
+        <div className="row" style={{ flexWrap: 'wrap' }}>
+          <button className="btn btn-sm" onClick={onExportDataset}>
+            <Icon name="download" size={15} /> Download map
           </button>
-          <button className="btn" onClick={onExportStyle}>
-            <Icon name="download" size={17} /> Style config
+          <button className="btn btn-sm" onClick={onCopy}>
+            <Icon name="copy" size={15} /> Copy map
           </button>
-          <button className="btn" onClick={onExportUniversity}>
-            <Icon name="download" size={17} /> University config (with default view)
+          <button className="btn btn-sm" onClick={() => onImport('merge')}>
+            <Icon name="upload" size={15} /> Add from a file
           </button>
-          <button className="btn" onClick={onCopy}>
-            <Icon name="copy" size={17} /> Copy GeoJSON
+          <button className="btn btn-sm" onClick={() => onImport('replace')}>
+            Replace with a file
+          </button>
+          <button className="btn btn-sm" onClick={onExportStyle}>
+            Download colours
+          </button>
+          <button className="btn btn-sm" onClick={onExportUniversity}>
+            Download default view
           </button>
         </div>
         <p className="small muted">
-          Exports include everyone&apos;s saved changes. To make them permanent in the repository: replace <span className="mono">data/{campusFile}</span> with the exported file, run <span className="mono">npm run validate:data</span>, and open a pull request.
+          Stored as <span className="mono">{campusFile}</span>
         </p>
-      </section>
-
-      <section>
-        <h3>Import GeoJSON</h3>
-        <p className="small muted" style={{ marginTop: 0 }}>
-          Points become landmarks, lines become paths and polygons become buildings (set <span className="mono">kind</span> to override). Everything imports as unverified.
-        </p>
-        <div className="row">
-          <button className="btn btn-sm" onClick={() => onImport('merge')}>
-            <Icon name="upload" size={15} /> Add to dataset
-          </button>
-          <button className="btn btn-sm" onClick={() => onImport('replace')}>
-            Replace dataset
-          </button>
-        </div>
-      </section>
+      </details>
 
       <section>
         <h3>OpenStreetMap</h3>
@@ -509,11 +501,11 @@ export function DataPanel({
       {children}
 
       <section>
-        <h3>Reset</h3>
+        <h3>Start again</h3>
         <button className="btn btn-sm btn-danger" onClick={onReset}>
           Discard unsaved changes
         </button>
-        <p className="small muted">Goes back to the last saved shared map. Changes already saved are not affected.</p>
+        <p className="small muted">Goes back to the last map the team saved.</p>
       </section>
     </div>
   );
