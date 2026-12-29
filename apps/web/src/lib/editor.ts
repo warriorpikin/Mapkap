@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 
-/** Who is editing. The key comes from a link that staff make in the Campus One dashboard. */
+/** Who is editing. The key comes from a link that staff make in the KampusOne dashboard. */
 export interface Editor {
   label: string;
   canDeploy: boolean;
@@ -41,7 +41,7 @@ export async function campusOne<T>(path: string, body?: unknown): Promise<Reply<
     });
     const json = (await r.json().catch(() => null)) as (T & { error?: { message?: string } }) | null;
     if (r.ok && json) return { ok: true, data: json };
-    return { ok: false, status: r.status, error: json?.error?.message ?? 'Campus One could not answer. Try again in a moment.' };
+    return { ok: false, status: r.status, error: json?.error?.message ?? 'KampusOne could not answer. Try again in a moment.' };
   } catch {
     return { ok: false, status: 0, error: 'You are offline. Your work is kept on this device.' };
   }

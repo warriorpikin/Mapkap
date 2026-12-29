@@ -695,7 +695,7 @@ export function StudioScreen({ universityId }: { universityId: string }) {
         category: categoryFor(p),
         ...(p.description ? { description: p.description } : {}),
         ...(p.osmRef ? { osmRef: p.osmRef } : {}),
-        verification: { status: p.checked ? 'verified' : 'unverified', source: 'Campus One app' },
+        verification: { status: p.checked ? 'verified' : 'unverified', source: 'KampusOne app' },
       });
       const id = `app_${p.id.replace(/-/g, '').slice(0, 12)}`;
       dataset = addFeature(dataset, { ...f, id, properties: { ...f.properties, id } });
@@ -857,7 +857,7 @@ export function StudioScreen({ universityId }: { universityId: string }) {
           className="btn btn-sm"
           onClick={() => void saveToShared()}
           disabled={!doc || saving || !!sharedUnavailable || !unsaved || !editor}
-          title={sharedUnavailable ?? (editor ? 'Save for the team' : 'Open your Campus One map link to save')}
+          title={sharedUnavailable ?? (editor ? 'Save for the team' : 'Open your KampusOne map link to save')}
         >
           <Icon name="check" size={16} /> {saving ? 'Saving…' : unsaved ? `Save ${unsaved}` : 'Saved'}
         </button>
@@ -865,7 +865,7 @@ export function StudioScreen({ universityId }: { universityId: string }) {
           className="btn btn-sm btn-primary"
           onClick={() => setDeploying(true)}
           disabled={!doc || !editor || !campus?.platformId || !!sharedUnavailable}
-          title={!editor ? 'Open your Campus One map link to deploy' : !campus?.platformId ? 'This campus is not in the app yet. Add it on the schools page.' : 'Save, check and put this map live in the app'}
+          title={!editor ? 'Open your KampusOne map link to deploy' : !campus?.platformId ? 'This campus is not in the app yet. Add it on the schools page.' : 'Save, check and put this map live in the app'}
         >
           <Icon name="upload" size={16} /> Deploy live
         </button>
@@ -881,7 +881,7 @@ export function StudioScreen({ universityId }: { universityId: string }) {
         {(editorState === 'none' || editorState === 'ended') && (
           <div className="notice">
             <Icon name="info" size={16} />
-            <span>{editorState === 'ended' ? 'Your map link has ended.' : 'You are looking around.'} Your drawing stays on this device. To save or deploy, open the map link a Campus One admin sent you.</span>
+            <span>{editorState === 'ended' ? 'Your map link has ended.' : 'You are looking around.'} Your drawing stays on this device. To save or deploy, open the map link a KampusOne admin sent you.</span>
           </div>
         )}
         {missingHere.length > 0 && !liveHidden && (

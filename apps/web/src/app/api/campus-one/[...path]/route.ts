@@ -5,7 +5,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-/** Only these Campus One addresses can be reached through Mapkap. */
+/** Only these KampusOne addresses can be reached through Mapkap. */
 const ALLOWED: Array<[method: string, path: RegExp]> = [
   ['GET', /^map-editor\/me$/],
   ['GET', /^map-editor\/campuses\/[0-9a-f-]{36}(?:\/places)?$/],
@@ -21,7 +21,7 @@ async function forward(req: Request, { params }: Params) {
     try {
       return NextResponse.json({ universities: await listedUniversities() }, { headers: { 'Cache-Control': 'public, max-age=30, s-maxage=60, stale-while-revalidate=600' } });
     } catch {
-      return NextResponse.json({ error: { message: 'Campus One could not be reached.' } }, { status: 502, headers: noStore });
+      return NextResponse.json({ error: { message: 'KampusOne could not be reached.' } }, { status: 502, headers: noStore });
     }
   }
   if (!ALLOWED.some(([method, allowed]) => method === req.method && allowed.test(path))) return NextResponse.json({ error: { message: 'Not found.' } }, { status: 404, headers: noStore });
@@ -36,7 +36,7 @@ async function forward(req: Request, { params }: Params) {
     });
     return new NextResponse(await r.text(), { status: r.status, headers: { ...noStore, 'Content-Type': 'application/json' } });
   } catch {
-    return NextResponse.json({ error: { message: 'Campus One could not be reached. Nothing was changed. Try again in a moment.' } }, { status: 502, headers: noStore });
+    return NextResponse.json({ error: { message: 'KampusOne could not be reached. Nothing was changed. Try again in a moment.' } }, { status: 502, headers: noStore });
   }
 }
 export { forward as GET, forward as POST };

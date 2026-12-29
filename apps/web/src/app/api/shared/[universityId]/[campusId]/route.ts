@@ -144,7 +144,7 @@ export async function POST(req: Request, { params }: Params) {
   if (!id) return fail(400, 'Unknown university or campus.');
   if (!configured()) return fail(503, 'Shared saving is not set up on this server yet.');
 
-  // The saved map can go live in the app, so only people with a link from Campus One may change it.
+  // The saved map can go live in the app, so only people with a link from KampusOne may change it.
   const listed = await listedUniversities().catch(() => []);
   const who = await checkEditor(req.headers.get('authorization'), platformCampus(listed, id.u, id.c));
   if (!who.ok) return fail(who.status, who.error);

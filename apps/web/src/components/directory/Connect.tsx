@@ -46,7 +46,7 @@ export function Connect() {
           </>
         ) : state === 'offline' ? (
           <>
-            <h1>Campus One can’t be reached</h1>
+            <h1>KampusOne can’t be reached</h1>
             <p>Your link is kept on this device. Check your connection, then try again.</p>
             <button className="btn btn-primary btn-lg" onClick={() => void check()}>
               Try again
@@ -55,7 +55,7 @@ export function Connect() {
         ) : (
           <>
             <h1>{state === 'ended' ? 'This link has ended' : 'You need a map link'}</h1>
-            <p>Ask a Campus One admin for one. They make it in the dashboard under Maps, and it opens this page.</p>
+            <p>Ask a KampusOne admin for one. They make it in the dashboard under Maps, and it opens this page.</p>
             <Link className="btn btn-lg" href="/studio">
               Look around without saving
             </Link>
