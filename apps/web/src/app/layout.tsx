@@ -5,8 +5,8 @@ import './globals.css';
 import { THEME_BOOTSTRAP } from '@/lib/theme-script';
 
 export const metadata: Metadata = {
-  title: { default: 'Mapkap · Campus One maps', template: '%s · Mapkap' },
-  description: 'Campus maps for Campus One: buildings, paths, places and walking directions for Nigerian universities.',
+  title: { default: 'Mapkap · KampusOne maps', template: '%s · Mapkap' },
+  description: 'Campus maps for KampusOne: buildings, paths, places and walking directions for Nigerian universities.',
 };
 
 export const viewport: Viewport = {

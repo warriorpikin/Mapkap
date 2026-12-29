@@ -1,6 +1,6 @@
 import type { CampusConfig, LandmarkCategory, UniversityConfig, UniversityRegistry } from '@kampusone/map-engine';
 
-/** The Campus One app keeps the list of schools and campuses. Mapkap adds the drawings. */
+/** The KampusOne app keeps the list of schools and campuses. Mapkap adds the drawings. */
 export interface ListedCampus {
   id: string;
   name: string;
@@ -46,14 +46,14 @@ function campusFrom(u: ListedUniversity, c: ListedCampus, own?: CampusConfig): C
   return {
     id: c.slug,
     name: c.name,
-    ...(c.lat !== null && c.lng !== null ? { anchor: { lat: c.lat, lng: c.lng, precision: 'approximate' as const, source: 'Campus One campus list' } } : {}),
+    ...(c.lat !== null && c.lng !== null ? { anchor: { lat: c.lat, lng: c.lng, precision: 'approximate' as const, source: 'KampusOne campus list' } } : {}),
     osm: { match: forSearch(u.name), searchRadiusM: 2500 },
     camera: { zoom: 15.5, pitch: 0, bearing: 0 },
     ...live,
   };
 }
 
-/** Every school listed on Campus One, with the drawings Mapkap already has. */
+/** Every school listed on KampusOne, with the drawings Mapkap already has. */
 export function mergeRegistry(own: UniversityRegistry, listed: ListedUniversity[]): UniversityRegistry {
   const used = new Set<string>();
   const universities = listed.map((u): UniversityConfig => {

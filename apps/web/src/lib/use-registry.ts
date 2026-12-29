@@ -8,7 +8,7 @@ import { webFetcher } from './platform';
 
 let cached: Promise<UniversityRegistry> | null = null;
 
-/** Mapkap's own drawings, joined to every school and campus listed on Campus One. */
+/** Mapkap's own drawings, joined to every school and campus listed on KampusOne. */
 async function load(): Promise<UniversityRegistry> {
   const [own, listed] = await Promise.all([
     loadRegistry(env.dataBaseUrl, webFetcher),
@@ -23,7 +23,7 @@ export function forgetRegistry() {
   cached = null;
 }
 
-/** Loaded at runtime, so a school added on Campus One needs no rebuild here. */
+/** Loaded at runtime, so a school added on KampusOne needs no rebuild here. */
 export function useRegistry() {
   const [registry, setRegistry] = useState<UniversityRegistry | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -53,7 +53,7 @@ export function useUniversity(universityId: string, campusId: string | null) {
     registry,
     university,
     campus,
-    error: error ?? (registry && !university ? 'This school is not on Campus One.' : university && !campus ? `${university.name} has no campus on the map yet.` : null),
+    error: error ?? (registry && !university ? 'This school is not on KampusOne.' : university && !campus ? `${university.name} has no campus on the map yet.` : null),
     loading,
   };
 }

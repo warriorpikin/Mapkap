@@ -177,11 +177,11 @@ export function Directory({ mode }: { mode: 'map' | 'studio' }) {
               </span>
             )}
           </div>
-          <p>{mode === 'studio' ? 'Pick a school, then the campus you want to draw.' : 'Campus maps for Campus One: buildings, paths, places and walking directions.'}</p>
+          <p>{mode === 'studio' ? 'Pick a school, then the campus you want to draw.' : 'Campus maps for KampusOne: buildings, paths, places and walking directions.'}</p>
           {mode === 'studio' && (state === 'none' || state === 'ended') && (
             <div className="notice" style={{ marginTop: 12 }}>
               <Icon name="info" size={16} />
-              <span>{state === 'ended' ? 'Your map link has ended. ' : ''}You can draw here, and your work stays on this device. To save and deploy, open the map link a Campus One admin sent you.</span>
+              <span>{state === 'ended' ? 'Your map link has ended. ' : ''}You can draw here, and your work stays on this device. To save and deploy, open the map link a KampusOne admin sent you.</span>
             </div>
           )}
           <div className="search-box search-box-flat">
@@ -244,7 +244,7 @@ export function Directory({ mode }: { mode: 'map' | 'studio' }) {
               Show more schools
             </button>
           )}
-          {registry && universities.length === 0 && <p className="muted" style={{ padding: 12 }}>No school matches “{query}”. Schools are added in the Campus One dashboard.</p>}
+          {registry && universities.length === 0 && <p className="muted" style={{ padding: 12 }}>No school matches “{query}”. Schools are added in the KampusOne dashboard.</p>}
         </div>
         <div className="directory-footer">
           {mode === 'studio' ? <Link href="/">See the public map</Link> : <Link href="/studio">Edit a map</Link>}

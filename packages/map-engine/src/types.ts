@@ -225,7 +225,7 @@ export interface CampusConfig {
   /** Optional committed OSM snapshot (relative to data base URL) produced by scripts/snapshot-osm.mjs. */
   osmSnapshot?: string;
   notes?: string;
-  /** Id of this campus in the Campus One app. Without one, the campus is not in the app yet. */
+  /** Id of this campus in the KampusOne app. Without one, the campus is not in the app yet. */
   platformId?: string;
   /** What the app shows for this campus now. */
   live?: { places: number; paths: number };
@@ -246,7 +246,7 @@ export interface UniversityConfig {
   /** Optional style config (relative to data base URL) overriding the default theme. */
   style?: string;
   notes?: string;
-  /** Id of this school in the Campus One app. */
+  /** Id of this school in the KampusOne app. */
   platformId?: string;
 }
 
