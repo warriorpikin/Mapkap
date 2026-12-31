@@ -3,6 +3,7 @@
  * Validate the university registry and every curated campus dataset.
  * Run before opening a pull request:  npm run validate:data
  */
+import { buildSnapshots } from './campus-snapshots.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +11,8 @@ import { importGeoJSON, validateRegistry, type UniversityRegistry } from '../pac
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = join(root, 'data');
+const generated = join(root,'apps/web/public/data');
+buildSnapshots(generated, dataDir);
 let failed = false;
 
 const registry = JSON.parse(readFileSync(join(dataDir, 'universities.json'), 'utf8')) as UniversityRegistry;
@@ -22,7 +25,7 @@ for (const i of issues) {
 for (const u of registry.universities ?? []) {
   for (const c of u.campuses ?? []) {
     for (const rel of [c.dataset, c.osmSnapshot]) {
-      if (rel && !existsSync(join(dataDir, rel))) {
+      if (rel && !existsSync(join(rel.startsWith('atlas/') ? generated : dataDir, rel))) {
         console.error(`✗ ${u.id}/${c.id}: file not found: data/${rel}`);
         failed = true;
       }

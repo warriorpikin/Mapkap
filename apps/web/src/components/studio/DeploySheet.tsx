@@ -3,6 +3,7 @@
 import type { CampusConfig, CampusDataset, UniversityConfig } from '@kampusone/map-engine';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { campusOne, type Editor } from '@/lib/editor';
+import { forApp } from '@/lib/publish-edits';
 import { Icon } from '../ui/Icon';
 
 interface LeftOut {
@@ -28,12 +29,6 @@ interface Check {
 type Step = { at: 'saving' | 'checking' | 'deploying' } | { at: 'ready'; check: Check } | { at: 'done'; check: Check } | { at: 'failed'; error: string; again: 'check' | 'close' };
 
 const count = (n: number, one: string, many = one + 's') => `${n.toLocaleString()} ${n === 1 ? one : many}`;
-/** The app needs shapes and names. Photos and notes stay in Mapkap, which keeps the request small. */
-const forApp = (dataset: CampusDataset) => ({
-  type: 'FeatureCollection' as const,
-  features: dataset.features.map((f) => ({ type: 'Feature' as const, geometry: f.geometry, properties: { ...f.properties, photos: undefined, info: undefined, updatedAt: undefined } })),
-});
-
 /**
  * One button from the drawing to the app: it saves, shows exactly what students
  * will see change, and publishes only that.

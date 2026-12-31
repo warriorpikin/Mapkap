@@ -42,6 +42,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { categoryFor, type LivePlace } from '@/lib/campus-one';
 import { clearDraft, loadDraft, saveDraft, type StudioDoc } from '@/lib/drafts';
+import { publishEdits } from '@/lib/publish-edits';
 import { campusOne, useEditor } from '@/lib/editor';
 import { env } from '@/lib/env';
 import { copyText, downloadText, readFileText, webFetcher } from '@/lib/platform';
@@ -294,11 +295,22 @@ export function StudioScreen({ universityId }: { universityId: string }) {
     setSaveError(null);
     return null;
   }, [university, campus, rebase, editor]);
+  const canPublishSave = editor?.canDeploy && !!campus?.platformId;
   const saveToShared = useCallback(async () => {
-    const n = unsaved;
+    const base = syncedRef.current, edited = docRef.current;
+    const patch = base && edited ? diffDocs(base, edited) : null;
     const problem = await saveAll();
-    setToast(problem ?? (n ? `Saved ${n} change${n === 1 ? '' : 's'} for the team.` : 'Everything is saved.'));
-  }, [saveAll, unsaved]);
+    if (problem || !patch || !canPublishSave || !campus?.platformId) {
+      setToast(problem ?? (patch ? 'Saved for the team.' : 'Everything is saved.'));
+      return;
+    }
+    setSaving(true);
+    try {
+      setToast(await publishEdits(campus.platformId, patch));
+    } finally {
+      setSaving(false);
+    }
+  }, [saveAll, canPublishSave, campus?.platformId]);
 
   const hasDoc = !!doc;
   // See other people's saves: check every 20 s while the tab is open.
@@ -857,9 +869,9 @@ export function StudioScreen({ universityId }: { universityId: string }) {
           className="btn btn-sm"
           onClick={() => void saveToShared()}
           disabled={!doc || saving || !!sharedUnavailable || !unsaved || !editor}
-          title={sharedUnavailable ?? (editor ? 'Save for the team' : 'Open your KampusOne map link to save')}
+          title={sharedUnavailable ?? (canPublishSave ? 'Save and publish changes to KampusOne. Removals and outlines need review.' : editor ? 'Save for the team' : 'Open your KampusOne map link to save')}
         >
-          <Icon name="check" size={16} /> {saving ? 'Saving…' : unsaved ? `Save ${unsaved}` : 'Saved'}
+          <Icon name="check" size={16} /> {saving ? 'Saving…' : unsaved ? canPublishSave ? 'Save & publish' : `Save ${unsaved}` : 'Saved'}
         </button>
         <button
           className="btn btn-sm btn-primary"

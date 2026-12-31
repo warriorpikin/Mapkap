@@ -57,7 +57,7 @@ function campusFrom(u: ListedUniversity, c: ListedCampus, own?: CampusConfig): C
 export function mergeRegistry(own: UniversityRegistry, listed: ListedUniversity[]): UniversityRegistry {
   const used = new Set<string>();
   const universities = listed.map((u): UniversityConfig => {
-    const mine = own.universities.find((x) => x.id === EARLIER[u.slug]);
+    const mine = own.universities.find((x) => x.id === (EARLIER[u.slug] ?? u.slug));
     if (mine) used.add(mine.id);
     const fromApp = u.campuses.map((c) => campusFrom(u, c, mine?.campuses.find((x) => x.id === c.slug)));
     const onlyHere = (mine?.campuses ?? []).filter((x) => !fromApp.some((c) => c.id === x.id));

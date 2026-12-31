@@ -25,3 +25,9 @@ Some UNIBEN landmarks come from the **Overture Maps Foundation places theme** (r
 Place *names* marked "from the KampusOne app directory" were contributed by the KampusOne team. No position in this dataset is copied from Google Maps.
 
 This file is a summary, not legal advice. The full licence texts linked above govern.
+
+## Nigeria campus atlas, December 2026
+
+The underlying OSM extract and adapted OSM database remain available under the ODbL. See [campus-sources.txt](data/campus-sources.txt) for attribution, data providers, modifications and the full CDLA-Permissive-2.0 text. Individual source records retain applicable upstream licences. Wikidata search points are CC0, GeoNames town points are CC BY 4.0, and Overture Places from Meta are CDLA-Permissive-2.0.
+
+The [packed atlas](data/campus-atlas.json) is also shipped by the KampusOne mobile application. The build generates individual OSM snapshots under `apps/web/public/data/atlas`, omitting Overture IDs and town previews. [The integration notes](docs/campus-atlas.md) explain publication.

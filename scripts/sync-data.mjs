@@ -7,6 +7,7 @@
  * host (for example the raw GitHub URL of /data) to update universities and
  * datasets without rebuilding the site.
  */
+import { buildSnapshots } from './campus-snapshots.mjs';
 import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,3 +24,4 @@ rmSync(dest, { recursive: true, force: true });
 mkdirSync(dest, { recursive: true });
 cpSync(src, dest, { recursive: true });
 console.log('[sync-data] copied data/ → apps/web/public/data/');
+console.log('[sync-data] generated', buildSnapshots(dest), 'campus snapshots');
