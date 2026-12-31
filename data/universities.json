@@ -3498,28 +3498,30 @@
     {
       "id": "federal-university-of-education-pankshin-plateau-state",
       "name": "Federal University of Education, Pankshin, Plateau State",
-      "shortName": "FUE",
-      "defaultCampus": "region-501499124",
+      "shortName": "FUEP",
+      "defaultCampus": "osm-way-198322773",
       "campuses": [
         {
-          "id": "region-501499124",
-          "name": "Pankshin · Area preview",
+          "id": "osm-way-198322773",
+          "name": "Pankshin",
           "anchor": {
-            "lat": 9.3285985,
-            "lng": 9.4414255,
-            "precision": "town",
-            "source": "https://www.openstreetmap.org/node/501499124",
-            "note": "Town only. Confirm the campus before publishing."
+            "lat": 9.3403663,
+            "lng": 9.3915158,
+            "precision": "approximate",
+            "source": "https://www.openstreetmap.org/way/198322773",
+            "note": "Interior of the mapped site of Federal College of Education Pankshin. Confirm gates and current perimeter. https://fuep.edu.ng/about"
           },
           "osm": {
-            "match": "Federal University of Education",
-            "searchRadiusM": 3000
+            "match": "Federal College of Education Pankshin|FUEP",
+            "searchRadiusM": 1500,
+            "boundaryRef": "way/198322773"
           },
           "camera": {
-            "zoom": 12,
+            "zoom": 15.5,
             "pitch": 0,
             "bearing": 0
-          }
+          },
+          "osmSnapshot": "atlas/73a78f4e-2e03-526a-8267-0e62cecd466f.json"
         }
       ]
     },
@@ -5713,28 +5715,30 @@
     {
       "id": "lagos-state-university-of-education-ijanikin",
       "name": "Lagos State University of Education, Ijanikin",
-      "shortName": "LSUE",
-      "defaultCampus": "region-501463429",
+      "shortName": "LASUED",
+      "defaultCampus": "osm-way-745380537",
       "campuses": [
         {
-          "id": "region-501463429",
-          "name": "Ijanikin · Area preview",
+          "id": "osm-way-745380537",
+          "name": "Oto/Ijanikin",
           "anchor": {
-            "lat": 6.4966575,
-            "lng": 3.1207995,
-            "precision": "town",
-            "source": "https://www.openstreetmap.org/node/501463429",
-            "note": "Town only. Confirm the campus before publishing."
+            "lat": 6.5000159,
+            "lng": 3.1118932,
+            "precision": "approximate",
+            "source": "https://www.openstreetmap.org/way/745380537",
+            "note": "Interior of the mapped site of Adeniran Ogunsanya College of Education. Confirm gates and current perimeter. https://www.lasued.edu.ng/"
           },
           "osm": {
-            "match": "Lagos State University of Education",
-            "searchRadiusM": 3000
+            "match": "Adeniran Ogunsanya College of Education|LASUED",
+            "searchRadiusM": 1500,
+            "boundaryRef": "way/745380537"
           },
           "camera": {
-            "zoom": 12,
+            "zoom": 15.5,
             "pitch": 0,
             "bearing": 0
-          }
+          },
+          "osmSnapshot": "atlas/aebac0a0-21b6-5322-8602-5d82725f632b.json"
         }
       ]
     },
